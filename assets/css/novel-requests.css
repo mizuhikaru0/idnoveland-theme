@@ -1,0 +1,780 @@
+/* ==========================================================================
+   IDNOVELAND: PAPAN REQUEST NOVEL (HP & PC | MODE TERANG & MODE GELAP)
+   ========================================================================== */
+
+/* Bersihkan kerangka & sidebar bawaan Madara khusus pada halaman Request Novel */
+body.idn-request-page .c-breadcrumb-wrapper,
+body.idn-request-page .entry-header,
+body.idn-request-page .sidebar-col,
+body.idn-request-page #main-sidebar,
+body.idn-request-page .c-sidebar,
+body.idn-request-page .main-bottom-sidebar,
+body.idn-request-page .bottom-sidebar {
+    display: none !important;
+}
+
+body.idn-request-page .main-col,
+body.idn-request-page .main-col-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    padding: 0 !important;
+}
+
+body.idn-request-page .c-page-content {
+    margin-top: 0 !important;
+    padding-top: 16px !important;
+    padding-bottom: 40px !important;
+}
+
+.idn-req-app {
+    --r-bg: #ffffff;
+    --r-card: #ffffff;
+    --r-soft: #f1f5f9;
+    --r-border: #e2e8f0;
+    --r-text: #0f172a;
+    --r-muted: #64748b;
+    --r-accent: #0f172a;
+    --r-accent-fg: #ffffff;
+    --r-blue: #2563eb;
+    --r-blue-soft: rgba(37, 99, 235, 0.1);
+
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 4px;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--r-text);
+}
+
+body.text-ui-light .idn-req-app {
+    --r-bg: #141926;
+    --r-card: #141926;
+    --r-soft: rgba(255, 255, 255, 0.06);
+    --r-border: rgba(255, 255, 255, 0.09);
+    --r-text: #f8fafc;
+    --r-muted: #94a3b8;
+    --r-accent: #38bdf8;
+    --r-accent-fg: #0f172a;
+    --r-blue: #38bdf8;
+    --r-blue-soft: rgba(56, 189, 248, 0.14);
+}
+
+/* 1. Hero Banner & Statistik */
+.idn-req-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+    margin-bottom: 18px;
+}
+
+@media (min-width: 768px) {
+    .idn-req-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px 30px;
+    }
+}
+
+.idn-req-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 6px;
+}
+
+.idn-req-hero h1 {
+    margin: 0 0 6px !important;
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem) !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    line-height: 1.25 !important;
+}
+
+.idn-req-hero p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    max-width: 560px;
+}
+
+.idn-req-hero__right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.idn-req-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.idn-req-stat {
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    text-align: center;
+}
+
+.idn-req-stat strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.idn-req-stat span {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.idn-req-cta-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.idn-req-new-btn {
+    flex: 1 1 auto;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: none;
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.idn-req-new-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.idn-req-admin-link {
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e2e8f0 !important;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* 2. Toolbar Filter, Pencarian & Tab Status */
+.idn-req-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.idn-req-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+}
+
+.idn-req-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.idn-req-tab {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--r-border);
+    background: var(--r-card);
+    color: var(--r-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.idn-req-tab.is-active {
+    background: var(--r-accent);
+    border-color: var(--r-accent);
+    color: var(--r-accent-fg);
+}
+
+.idn-req-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.idn-req-search-box {
+    flex: 1 1 220px;
+    position: relative;
+}
+
+.idn-req-search-box input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 36px;
+    border-radius: 10px;
+    border: 1px solid var(--r-border);
+    background: var(--r-card);
+    color: var(--r-text);
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.idn-req-search-ico {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--r-muted);
+    pointer-events: none;
+}
+
+.idn-req-select {
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--r-border);
+    background: var(--r-card);
+    color: var(--r-text);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* 3. Daftar Kartu Request Novel */
+.idn-req-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.idn-req-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--r-card);
+    border: 1px solid var(--r-border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+@media (min-width: 640px) {
+    .idn-req-card {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 18px;
+    }
+}
+
+body.text-ui-light .idn-req-card {
+    box-shadow: none;
+}
+
+/* Tombol Vote / Dukung */
+.idn-req-vote-col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media (min-width: 640px) {
+    .idn-req-vote-col {
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+}
+
+.idn-vote-btn {
+    min-width: 68px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--r-border);
+    background: var(--r-soft);
+    color: var(--r-text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+}
+
+@media (min-width: 640px) {
+    .idn-vote-btn {
+        flex-direction: column;
+        gap: 2px;
+        min-height: 64px;
+    }
+}
+
+.idn-vote-btn:hover {
+    border-color: var(--r-blue);
+}
+
+.idn-vote-btn.is-voted {
+    background: var(--r-blue-soft);
+    border-color: var(--r-blue);
+    color: var(--r-blue);
+}
+
+.idn-vote-btn__arrow {
+    font-size: 13px;
+    line-height: 1;
+}
+
+.idn-vote-btn__num {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.idn-vote-btn__lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Isi Kartu Request */
+.idn-req-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.idn-req-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.idn-req-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.idn-req-status.st-pending { background: rgba(148, 163, 184, 0.16); color: #64748b; }
+.idn-req-status.st-reviewing { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+.idn-req-status.st-approved { background: rgba(16, 185, 129, 0.16); color: #059669; }
+.idn-req-status.st-translating { background: rgba(56, 189, 248, 0.18); color: #0284c7; }
+.idn-req-status.st-completed { background: rgba(99, 102, 241, 0.18); color: #4f46e5; }
+.idn-req-status.st-rejected { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
+
+body.text-ui-light .idn-req-status.st-pending { color: #cbd5e1; }
+body.text-ui-light .idn-req-status.st-reviewing { color: #fcd34d; }
+body.text-ui-light .idn-req-status.st-approved { color: #6ee7b7; }
+body.text-ui-light .idn-req-status.st-translating { color: #38bdf8; }
+body.text-ui-light .idn-req-status.st-completed { color: #a5b4fc; }
+body.text-ui-light .idn-req-status.st-rejected { color: #fca5a5; }
+
+.idn-req-origin {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--r-soft);
+    color: var(--r-text);
+}
+
+.idn-req-title {
+    margin: 0 0 3px !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: var(--r-text) !important;
+    line-height: 1.35 !important;
+}
+
+.idn-req-alt {
+    font-size: 12px;
+    color: var(--r-muted);
+    margin-bottom: 8px;
+}
+
+.idn-req-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 9px;
+}
+
+.idn-req-genre-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--r-soft);
+    color: var(--r-muted);
+}
+
+.idn-req-reason {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--r-text);
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+/* Catatan Penerjemah & Tombol Baca di Idnoveland */
+.idn-req-admin-box {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border-left: 3px solid var(--r-blue);
+    background: var(--r-blue-soft);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--r-text);
+}
+
+.idn-req-admin-box strong {
+    display: block;
+    font-size: 11.5px;
+    color: var(--r-blue);
+    margin-bottom: 2px;
+}
+
+.idn-req-read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: var(--r-accent);
+    color: var(--r-accent-fg) !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+/* Footer Kartu (Info Pengusul & Sumber) */
+.idn-req-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--r-border);
+    font-size: 12px;
+    color: var(--r-muted);
+}
+
+.idn-req-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.idn-req-author img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.idn-req-author strong {
+    color: var(--r-text);
+}
+
+.idn-req-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--r-soft);
+    color: var(--r-text);
+}
+
+.idn-req-foot-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.idn-req-src-link {
+    color: var(--r-blue) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.idn-req-del-btn {
+    border: none;
+    background: transparent;
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* 4. Modal Form Ajukan Request + Deteksi Duplikat */
+.idn-req-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10085;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+
+.idn-req-modal.is-open {
+    display: flex;
+}
+
+.idn-req-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.idn-req-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    background: var(--r-card);
+    border: 1px solid var(--r-border);
+    color: var(--r-text);
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.4);
+    box-sizing: border-box;
+}
+
+.idn-req-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.idn-req-modal-head h2 {
+    margin: 0 !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: var(--r-text) !important;
+}
+
+.idn-req-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--r-soft);
+    color: var(--r-text);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.idn-req-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.idn-req-field label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--r-text);
+}
+
+.idn-req-field input,
+.idn-req-field select,
+.idn-req-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--r-border);
+    background: var(--r-soft);
+    color: var(--r-text);
+    font-family: inherit;
+    font-size: 13.5px;
+    box-sizing: border-box;
+}
+
+.idn-req-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+@media (min-width: 560px) {
+    .idn-req-row-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.idn-genre-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.idn-genre-opt {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--r-border);
+    background: var(--r-soft);
+    color: var(--r-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.idn-genre-opt.is-picked {
+    background: var(--r-accent);
+    border-color: var(--r-accent);
+    color: var(--r-accent-fg);
+}
+
+/* Kotak Deteksi Duplikat */
+.idn-dup-box {
+    margin: -4px 0 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    font-size: 12.5px;
+}
+
+.idn-dup-box__title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #d97706;
+}
+
+body.text-ui-light .idn-dup-box__title {
+    color: #fcd34d;
+}
+
+.idn-dup-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    border-top: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.idn-dup-item a,
+.idn-dup-item button {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: none;
+    background: var(--r-accent);
+    color: var(--r-accent-fg) !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.idn-req-msg {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.idn-req-msg.is-error {
+    background: rgba(239, 68, 68, 0.14);
+    color: #dc2626;
+}
+
+body.text-ui-light .idn-req-msg.is-error {
+    color: #fca5a5;
+}
+
+.idn-req-msg.is-success {
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+}
+
+body.text-ui-light .idn-req-msg.is-success {
+    color: #6ee7b7;
+}
+
+.idn-req-submit-btn {
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    background: var(--r-accent);
+    color: var(--r-accent-fg);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.idn-req-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.idn-req-empty,
+.idn-req-skeleton {
+    text-align: center;
+    padding: 36px 16px;
+    border-radius: 16px;
+    background: var(--r-card);
+    border: 1px solid var(--r-border);
+    color: var(--r-muted);
+    font-size: 13.5px;
+}
+
+.idn-req-load-wrap {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.idn-req-load-btn {
+    height: 38px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1px solid var(--r-border);
+    background: var(--r-card);
+    color: var(--r-text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}

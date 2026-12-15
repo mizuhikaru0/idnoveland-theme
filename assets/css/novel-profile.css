@@ -1,0 +1,990 @@
+/* ========================================================
+   MODUL HALAMAN INFO NOVEL, CHAPTER LIST, KOMENTAR & RELATED
+   Versi Efisien: Bebas Duplikasi CSS | HP & PC (Terang & Gelap)
+   ======================================================== */
+
+body.idn-novel-info-page .site-content,
+body.idn-novel-info-page .c-page-content { background: #f8fafc !important; }
+
+body.idn-novel-info-page.text-ui-light .site-content,
+body.idn-novel-info-page.text-ui-light .c-page-content { background: #0b0f19 !important; }
+
+/* 1. HERO SINEMATIK & SEMBUNYIKAN BREADCRUMB KHUSUS INFO NOVEL */
+body.idn-novel-info-page .profile-manga .c-breadcrumb,
+body.idn-novel-info-page .profile-manga .c-breadcrumb-wrapper:not(:has(.post-title)):not(:has(.tab-summary)) {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+body.idn-novel-info-page .profile-manga {
+    position: relative !important;
+    overflow: hidden !important;
+    background: #0f172a !important;
+    background-image: none !important;
+    padding: 20px 0 24px 0 !important;
+    margin-bottom: 20px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.idn-novel-info-page .idn-profile-backdrop {
+    position: absolute !important;
+    inset: -24px !important;
+    background-size: cover !important;
+    background-position: center !important;
+    filter: blur(26px) brightness(0.32) saturate(1.2) !important;
+    transform: scale(1.12) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+body.idn-novel-info-page .profile-manga::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.88) 75%, #0f172a 100%) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+body.idn-novel-info-page .profile-manga .container,
+body.idn-novel-info-page .c-page-content .container {
+    position: relative !important;
+    z-index: 2 !important;
+    max-width: 1080px !important;
+}
+
+body.idn-novel-info-page .profile-manga .tab-summary { display: block !important; margin: 0 !important; }
+body.idn-novel-info-page .idn-hero-layout { display: flex !important; flex-direction: column !important; gap: 16px !important; }
+body.idn-novel-info-page .idn-hero-top { display: flex !important; align-items: flex-start !important; gap: 15px !important; }
+
+body.idn-novel-info-page .profile-manga .summary_image {
+    flex: 0 0 112px !important;
+    width: 112px !important;
+    max-width: 112px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+body.idn-novel-info-page .profile-manga .summary_image a {
+    display: block !important;
+    width: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48) !important;
+}
+
+body.idn-novel-info-page .profile-manga .summary_image img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+
+body.idn-novel-info-page .idn-hero-info { flex: 1 1 auto !important; min-width: 0 !important; display: flex !important; flex-direction: column !important; gap: 8px !important; }
+body.idn-novel-info-page .profile-manga .post-title { margin: 0 !important; padding: 0 !important; }
+body.idn-novel-info-page .profile-manga .post-title h1 { color: #ffffff !important; font-size: clamp(1.12rem, 3.6vw, 1.8rem) !important; font-weight: 800 !important; line-height: 1.28 !important; margin: 0 !important; letter-spacing: -0.02em !important; }
+
+body.idn-novel-info-page .profile-manga .post-title .manga-title-badges {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+    height: 20px !important;
+    padding: 0 7px !important;
+    margin-right: 6px !important;
+    border-radius: 6px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+    line-height: 1 !important;
+}
+
+body.idn-novel-info-page .idn-hero-chips { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; }
+body.idn-novel-info-page .idn-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 3px 9px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #e2e8f0 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+body.idn-novel-info-page .idn-chip--status { background: rgba(16, 185, 129, 0.18) !important; border-color: rgba(16, 185, 129, 0.35) !important; color: #6ee7b7 !important; }
+body.idn-novel-info-page .idn-chip--star { background: rgba(250, 204, 21, 0.16) !important; border-color: rgba(250, 204, 21, 0.32) !important; color: #fde047 !important; }
+body.idn-novel-info-page .idn-hero-author { font-size: 12.5px !important; color: rgba(203, 213, 225, 0.85) !important; }
+body.idn-novel-info-page .idn-hero-author strong { color: #ffffff !important; font-weight: 700 !important; }
+
+/* Tombol Aksi Utama Hero */
+body.idn-novel-info-page .idn-hero-actions { display: flex !important; flex-direction: column !important; gap: 10px !important; width: 100% !important; }
+body.idn-novel-info-page .idn-hero-actions #init-links.nav-links { display: flex !important; flex-wrap: nowrap !important; gap: 10px !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+body.idn-novel-info-page .idn-hero-actions #init-links.nav-links > a,
+body.idn-novel-info-page .idn-hero-actions #init-links.nav-links .c-btn {
+    flex: 1 1 0% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 44px !important;
+    padding: 0 18px !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    color: #0f172a !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+    transition: transform 0.18s ease, opacity 0.18s ease !important;
+}
+body.idn-novel-info-page .idn-hero-actions #init-links.nav-links > a:hover,
+body.idn-novel-info-page .idn-hero-actions #init-links.nav-links .c-btn:hover { transform: translateY(-1px) !important; opacity: 0.94 !important; }
+
+body.idn-novel-info-page .idn-hero-actions .manga-action { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border: none !important; }
+body.idn-novel-info-page .idn-hero-actions .manga-action::before,
+body.idn-novel-info-page .idn-hero-actions .manga-action::after,
+body.idn-novel-info-page .idn-hero-actions .manga-action .count-comment::after { display: none !important; content: none !important; }
+
+body.idn-novel-info-page .idn-hero-actions .manga-action .count-comment,
+body.idn-novel-info-page .idn-hero-actions .manga-action .add-bookmark {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    float: none !important;
+    border-radius: 11px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #f8fafc !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    backdrop-filter: blur(8px) !important;
+    transition: background 0.18s ease !important;
+}
+body.idn-novel-info-page .idn-hero-actions .manga-action .count-comment:hover,
+body.idn-novel-info-page .idn-hero-actions .manga-action .add-bookmark:hover { background: rgba(255, 255, 255, 0.16) !important; }
+body.idn-novel-info-page .idn-hero-actions .manga-action .action_icon,
+body.idn-novel-info-page .idn-hero-actions .manga-action .action_detail,
+body.idn-novel-info-page .idn-hero-actions .manga-action .action_detail span { display: inline-flex !important; align-items: center !important; width: auto !important; margin: 0 !important; padding: 0 !important; color: #f8fafc !important; }
+body.idn-novel-info-page .idn-hero-actions .manga-action .action_icon i { color: #ffffff !important; font-size: 15px !important; }
+
+/* 2. KARTU SINOPSIS */
+body.idn-novel-info-page .c-page__content .description-summary {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 16px 18px !important;
+    margin-bottom: 20px !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+}
+body.idn-novel-info-page.text-ui-light .c-page__content .description-summary {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+body.idn-novel-info-page .description-summary .summary__content.show-more::after,
+body.idn-novel-info-page .description-summary .c-content-readmore::before { background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 92%) !important; }
+body.idn-novel-info-page.text-ui-light .description-summary .summary__content.show-more::after,
+body.idn-novel-info-page.text-ui-light .description-summary .c-content-readmore::before { background: linear-gradient(to bottom, rgba(20, 25, 38, 0) 0%, #141926 92%) !important; }
+body.idn-novel-info-page .description-summary .summary__content,
+body.idn-novel-info-page .description-summary .summary__content p { color: #334155 !important; font-size: 14.5px !important; line-height: 1.72 !important; margin-bottom: 10px !important; }
+body.idn-novel-info-page.text-ui-light .description-summary .summary__content,
+body.idn-novel-info-page.text-ui-light .description-summary .summary__content p { color: #cbd5e1 !important; }
+body.idn-novel-info-page .description-summary .c-content-readmore span,
+body.idn-novel-info-page .description-summary .c-content-readmore .btn-readmore { color: #0f172a !important; font-weight: 700 !important; font-size: 13px !important; }
+body.idn-novel-info-page.text-ui-light .description-summary .c-content-readmore span,
+body.idn-novel-info-page.text-ui-light .description-summary .c-content-readmore .btn-readmore { color: #f8fafc !important; }
+
+/* 3. PANEL DETAIL NOVEL & RATING TERPADU */
+body.idn-novel-info-page .idn-detail-section { margin-bottom: 20px !important; }
+body.idn-novel-info-page .idn-detail-section .summary_content {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 16px 18px !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+}
+body.idn-novel-info-page.text-ui-light .idn-detail-section .summary_content {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.idn-novel-info-page .idn-detail-section .loader-inner,
+body.idn-novel-info-page .idn-detail-section .post-rating .post-total-rating { display: none !important; }
+
+body.idn-novel-info-page .idn-detail-section .post-rating {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 10px 14px !important;
+    padding: 11px 14px !important;
+    margin: 0 0 14px 0 !important;
+    border-radius: 12px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+}
+body.idn-novel-info-page.text-ui-light .idn-detail-section .post-rating {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.idn-rating-summary { display: inline-flex; align-items: baseline; gap: 8px; }
+.idn-rating-score { font-size: 16px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+.idn-rating-score small { font-size: 12px; font-weight: 600; color: #64748b; margin-left: 1px; }
+.idn-rating-count { font-size: 12px; font-weight: 500; color: #64748b; }
+body.text-ui-light .idn-rating-score { color: #fde047; }
+body.text-ui-light .idn-rating-score small,
+body.text-ui-light .idn-rating-count { color: #94a3b8; }
+
+body.idn-novel-info-page .idn-detail-section .post-rating .user-rating {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+}
+body.idn-novel-info-page .idn-detail-section .post-rating .user-rating i { font-size: 17px !important; line-height: 1 !important; transition: transform 0.15s ease !important; }
+body.idn-novel-info-page .idn-detail-section .post-rating .user-rating i:hover { transform: scale(1.18) !important; }
+body.idn-novel-info-page .idn-detail-section .post-rating .user-rating .score { font-size: 12px !important; font-weight: 700 !important; color: #475569 !important; margin-left: 4px !important; white-space: nowrap !important; }
+body.idn-novel-info-page.text-ui-light .idn-detail-section .post-rating .user-rating .score { color: #cbd5e1 !important; }
+
+/* Grid Metadata Simetris */
+body.idn-novel-info-page .idn-detail-section .post-content {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px 16px !important;
+}
+body.idn-novel-info-page .idn-detail-section .post-content_item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    padding: 0 0 11px 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    border-radius: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+}
+body.idn-novel-info-page.text-ui-light .idn-detail-section .post-content_item { border-bottom-color: rgba(255, 255, 255, 0.06) !important; }
+body.idn-novel-info-page .idn-detail-section .post-content_item.idn-meta-full,
+body.idn-novel-info-page .idn-detail-section .post-content > .post-content_item:last-child { grid-column: 1 / -1 !important; }
+body.idn-novel-info-page .idn-detail-section .post-content > .post-content_item:last-child { border-bottom: none !important; padding-bottom: 0 !important; }
+
+body.idn-novel-info-page .idn-detail-section .summary-heading h5 {
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.75px !important;
+    color: #64748b !important;
+    margin: 0 !important;
+}
+body.idn-novel-info-page.text-ui-light .idn-detail-section .summary-heading h5 { color: #94a3b8 !important; }
+
+body.idn-novel-info-page .idn-detail-section .summary-content,
+body.idn-novel-info-page .idn-detail-section .summary-content a {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    color: #0f172a !important;
+    text-decoration: none !important;
+    word-break: break-word !important;
+}
+body.idn-novel-info-page.text-ui-light .idn-detail-section .summary-content,
+body.idn-novel-info-page.text-ui-light .idn-detail-section .summary-content a { color: #f1f5f9 !important; }
+
+/* Badge Indikator Status */
+.idn-status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.idn-status-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
+.idn-status-pill.is-completed::before { background: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
+
+/* Pil Genre vs Pil Tag */
+body.idn-novel-info-page .idn-detail-section .genres-content,
+body.idn-novel-info-page .idn-detail-section .tags-content {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-top: 3px !important;
+    color: transparent !important;
+}
+
+body.idn-novel-info-page .idn-detail-section .genres-content a {
+    padding: 5px 11px !important;
+    border-radius: 8px !important;
+    background: #0f172a !important;
+    border: 1px solid #0f172a !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    transition: transform 0.15s ease, opacity 0.15s ease !important;
+}
+body.idn-novel-info-page .idn-detail-section .genres-content a:hover { transform: translateY(-1px) !important; opacity: 0.9 !important; }
+body.idn-novel-info-page.text-ui-light .idn-detail-section .genres-content a {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+}
+
+body.idn-novel-info-page .idn-detail-section .tags-content a {
+    padding: 4px 9px !important;
+    border-radius: 6px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #475569 !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    transition: all 0.15s ease !important;
+}
+body.idn-novel-info-page .idn-detail-section .tags-content a:hover { border-color: #0f172a !important; color: #0f172a !important; }
+body.idn-novel-info-page.text-ui-light .idn-detail-section .tags-content a {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    color: #94a3b8 !important;
+}
+body.idn-novel-info-page.text-ui-light .idn-detail-section .tags-content a:hover { border-color: rgba(255, 255, 255, 0.28) !important; color: #f8fafc !important; }
+
+.tags-content a.idn-tag-hidden { display: none !important; }
+
+.idn-tag-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+}
+body.text-ui-light .idn-tag-toggle { background: rgba(255, 255, 255, 0.08) !important; border-color: rgba(255, 255, 255, 0.16) !important; color: #f8fafc !important; }
+
+/* 4. DAFTAR CHAPTER & PAGINATION */
+.c-page__content .listing-chapters_wrap {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 16px 18px !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+}
+body.text-ui-light .c-page__content .listing-chapters_wrap {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+.listing-chapters_wrap::before,
+.listing-chapters_wrap::after,
+.listing-chapters_wrap ul.main::before,
+.listing-chapters_wrap ul.main::after,
+.listing-chapters_wrap ul.version-chap::before,
+.listing-chapters_wrap ul.version-chap::after,
+.listing-chapters_wrap li.wp-manga-chapter::before,
+.listing-chapters_wrap li.wp-manga-chapter::after,
+.listing-chapters_wrap li.wp-manga-chapter > a::before,
+.listing-chapters_wrap li.wp-manga-chapter > a::after,
+.listing-chapters_wrap li.wp-manga-chapter .chapter-release-date a,
+.listing-chapters_wrap li.wp-manga-chapter .chapter-release-date::before,
+.listing-chapters_wrap li.wp-manga-chapter .chapter-release-date::after,
+.listing-chapters_wrap .chapter-readmore,
+.listing-chapters_wrap .c-content-readmore,
+.c-blog__heading .btn-reverse-order { display: none !important; content: none !important; background: none !important; }
+
+.listing-chapters_wrap,
+.listing-chapters_wrap ul.main.version-chap { max-height: none !important; height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+
+.idn-chapter-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.idn-chapter-search { position: relative; flex: 1 1 auto; display: flex; align-items: center; }
+.idn-chapter-search .idn-search-icon { position: absolute; left: 12px; font-size: 13px; opacity: 0.65; pointer-events: none; }
+.idn-chapter-search input {
+    width: 100% !important;
+    height: 38px !important;
+    padding: 0 14px 0 36px !important;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    font-size: 13.5px !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+}
+body.text-ui-light .idn-chapter-search input { background: #0f172a !important; border-color: rgba(255, 255, 255, 0.12) !important; color: #f8fafc !important; }
+
+.idn-sort-btn { flex: 0 0 auto; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #0f172a; background: #0f172a; color: #ffffff; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+body.text-ui-light .idn-sort-btn { background: #0f172a; border-color: rgba(255, 255, 255, 0.16); color: #f8fafc; }
+body.text-ui-light .idn-sort-btn:hover { background: #ffffff; color: #0f172a; }
+
+.listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 11px 14px !important;
+    margin-bottom: 7px !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    transition: all 0.18s ease !important;
+}
+.listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter:last-child { margin-bottom: 0 !important; }
+.listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter:hover { background: #0f172a !important; border-color: #0f172a !important; transform: translateX(3px) !important; }
+body.text-ui-light .listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter { background: rgba(255, 255, 255, 0.03) !important; border-color: rgba(255, 255, 255, 0.07) !important; }
+body.text-ui-light .listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter:hover { background: #0f172a !important; border-color: rgba(255, 255, 255, 0.22) !important; }
+
+body .listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter.idn-chap-hidden,
+body.text-ui-light .listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter.idn-chap-hidden { display: none !important; }
+
+.listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter > a { flex: 1 1 auto !important; min-width: 0 !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; color: #0f172a !important; font-size: 13.5px !important; font-weight: 600 !important; text-decoration: none !important; padding: 0 !important; margin: 0 !important; line-height: 1.35 !important; }
+.listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter.is-read > a { color: #64748b !important; }
+.listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter:hover > a { color: #ffffff !important; }
+body.text-ui-light .listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter > a { color: #f1f5f9 !important; }
+body.text-ui-light .listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter.is-read > a { color: #94a3b8 !important; }
+
+.idn-read-tag { flex: 0 0 auto; padding: 2px 7px; border-radius: 5px; font-size: 10px; font-weight: 700; background: #e2e8f0; color: #475569; }
+body.text-ui-light .idn-read-tag { background: rgba(255, 255, 255, 0.1); color: #cbd5e1; }
+
+.listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter .chapter-release-date { position: static !important; flex: 0 0 auto !important; font-size: 11.5px !important; color: #64748b !important; font-style: normal !important; white-space: nowrap !important; }
+.listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter .chapter-release-date i { font-style: normal !important; }
+.listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter:hover .chapter-release-date { color: #cbd5e1 !important; }
+body.text-ui-light .listing-chapters_wrap ul.main.version-chap li.wp-manga-chapter .chapter-release-date { color: #94a3b8 !important; }
+
+.idn-chap-empty { text-align: center; padding: 20px 12px; font-size: 13.5px; font-weight: 600; color: #64748b; }
+body.text-ui-light .idn-chap-empty { color: #94a3b8; }
+
+.idn-chap-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+body.text-ui-light .idn-chap-pagination { border-top-color: rgba(255, 255, 255, 0.08); }
+
+.idn-pg-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 11px; border-radius: 9px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.18s ease; }
+.idn-pg-btn.idn-pg-nav { padding: 0 13px; }
+.idn-pg-btn:hover:not(:disabled),
+.idn-pg-btn.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+.idn-pg-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.idn-pg-dots { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 36px; font-size: 13px; font-weight: 700; color: #64748b; user-select: none; }
+
+body.text-ui-light .idn-pg-btn { background: #0f172a; border-color: rgba(255, 255, 255, 0.14); color: #e2e8f0; }
+body.text-ui-light .idn-pg-btn:hover:not(:disabled),
+body.text-ui-light .idn-pg-btn.is-active { background: #ffffff; border-color: #ffffff; color: #0f172a; }
+body.text-ui-light .idn-pg-dots { color: #94a3b8; }
+
+/* 5. KOTAK DISKUSI & KOMENTAR (TANPA KOTAK GANDA DI JUDUL) */
+body.idn-novel-info-page .manga-discussion,
+body.idn-novel-info-page .manga-discussion > div:first-child,
+body.idn-novel-info-page .manga-discussion .c-blog__heading,
+body.idn-novel-info-page .manga-discussion .c-blog__heading.style-2,
+body.idn-novel-info-page .c-page__content .manga-discussion .c-blog__heading,
+body.idn-novel-info-page .c-page__content .manga-discussion .c-blog__heading.style-2,
+body.idn-novel-info-page #manga-discussion > .c-blog__heading,
+body.idn-novel-info-page #comments .c-blog__heading {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+body.idn-novel-info-page .manga-discussion .c-blog__heading,
+body.idn-novel-info-page .manga-discussion .c-blog__heading.style-2,
+body.idn-novel-info-page #comments .c-blog__heading {
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 14px !important;
+}
+
+body.idn-novel-info-page.text-ui-light .manga-discussion .c-blog__heading,
+body.idn-novel-info-page.text-ui-light .manga-discussion .c-blog__heading.style-2,
+body.idn-novel-info-page.text-ui-light #comments .c-blog__heading {
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+#respond .comment-reply-title::after,
+#respond #reply-title::after,
+.comments-area .comment-reply-title::after { display: none !important; content: none !important; }
+
+#manga-discussion,
+.comments-area { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 16px !important; padding: 18px !important; margin-top: 14px !important; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important; }
+body.text-ui-light #manga-discussion,
+body.text-ui-light .comments-area { background: #141926 !important; border-color: rgba(255, 255, 255, 0.08) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important; }
+
+.comments-area .comment-reply-title,
+.comments-area .comments-title { color: #0f172a !important; font-weight: 800 !important; }
+body.text-ui-light .comments-area .comment-reply-title,
+body.text-ui-light .comments-area .comments-title { color: #f8fafc !important; }
+
+#commentform textarea,
+#commentform input[type="text"],
+#commentform input[type="email"],
+#commentform input[type="url"] { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; border-radius: 10px !important; color: #0f172a !important; padding: 12px 14px !important; font-size: 13.5px !important; }
+body.text-ui-light #commentform textarea,
+body.text-ui-light #commentform input[type="text"],
+body.text-ui-light #commentform input[type="email"],
+body.text-ui-light #commentform input[type="url"] { background: #0f172a !important; border-color: rgba(255, 255, 255, 0.12) !important; color: #f8fafc !important; }
+
+#commentform input[type="submit"],
+#commentform .submit { background: #0f172a !important; color: #ffffff !important; border: 1px solid #0f172a !important; border-radius: 10px !important; padding: 11px 24px !important; font-size: 13.5px !important; font-weight: 700 !important; cursor: pointer !important; }
+body.text-ui-light #commentform input[type="submit"],
+body.text-ui-light #commentform .submit { background: #ffffff !important; color: #0f172a !important; border-color: #ffffff !important; }
+
+.comment-list .comment-body { padding: 14px 16px !important; margin-bottom: 12px !important; border-radius: 12px !important; background: #f8fafc !important; border: 1px solid #e2e8f0 !important; }
+body.text-ui-light .comment-list .comment-body { background: rgba(255, 255, 255, 0.03) !important; border-color: rgba(255, 255, 255, 0.07) !important; }
+body.text-ui-light .comment-list .comment-author .fn,
+body.text-ui-light .comment-list .comment-author a { color: #f8fafc !important; }
+body.text-ui-light .comment-list .comment-content,
+body.text-ui-light .comment-list .comment-content p { color: #cbd5e1 !important; }
+
+/* 6. YOU MAY ALSO LIKE (GRID KARTU 3:4 TERPADU) */
+body.idn-novel-info-page .related-manga {
+    margin-top: 24px !important;
+    padding-top: 4px !important;
+    clear: both !important;
+}
+
+body.idn-novel-info-page .related-manga .c-blog__heading,
+body.idn-novel-info-page .related-manga .c-blog__heading.style-2 {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 0 14px 0 !important;
+    padding: 0 0 10px 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+body.idn-novel-info-page.text-ui-light .related-manga .c-blog__heading,
+body.idn-novel-info-page.text-ui-light .related-manga .c-blog__heading.style-2 {
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.idn-novel-info-page .related-manga .row.row-eq-height,
+body.idn-novel-info-page .related-manga > .row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 12px !important;
+    margin: 0 !important;
+}
+body.idn-novel-info-page .related-manga .row::before,
+body.idn-novel-info-page .related-manga .row::after { display: none !important; content: none !important; }
+
+body.idn-novel-info-page .related-manga .related-reading-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 0 12px 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+    transition: transform 0.2s ease !important;
+}
+body.idn-novel-info-page.text-ui-light .related-manga .related-reading-wrap {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3) !important;
+}
+body.idn-novel-info-page .related-manga .related-reading-wrap:hover { transform: translateY(-3px) !important; }
+
+body.idn-novel-info-page .related-manga .related-reading-wrap .related-reading-img {
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    aspect-ratio: 3 / 4 !important;
+    overflow: hidden !important;
+    background: #0f172a !important;
+}
+body.idn-novel-info-page .related-manga .related-reading-wrap .related-reading-img a,
+body.idn-novel-info-page .related-manga .related-reading-wrap .related-reading-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 0 !important;
+}
+
+body.idn-novel-info-page .related-manga .related-reading-wrap .related-reading-content {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    float: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 11px 12px 6px 12px !important;
+}
+body.idn-novel-info-page .related-manga .related-reading-wrap .widget-title { margin: 0 !important; font-size: 13.5px !important; font-weight: 700 !important; line-height: 1.35 !important; }
+body.idn-novel-info-page .related-manga .related-reading-wrap .widget-title a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+body.idn-novel-info-page.text-ui-light .related-manga .related-reading-wrap .widget-title a { color: #f8fafc !important; }
+body.idn-novel-info-page .related-manga .related-reading-wrap .post-on {
+    display: block !important;
+    margin: 4px 0 0 0 !important;
+    padding: 0 !important;
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+    color: #64748b !important;
+}
+body.idn-novel-info-page.text-ui-light .related-manga .related-reading-wrap .post-on { color: #94a3b8 !important; }
+
+/* 7. RESPONSIF HP & PC (TERKONSOLIDASI) */
+@media (max-width: 767px) {
+    .idn-chapter-toolbar { flex-direction: column; align-items: stretch; }
+    .idn-sort-btn { width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .idn-chap-pagination { gap: 5px; }
+    .idn-pg-btn { min-width: 32px; height: 34px; padding: 0 9px; font-size: 12px; }
+    .idn-pg-btn.idn-pg-nav { padding: 0 10px; }
+}
+
+@media (min-width: 992px) {
+    body.idn-novel-info-page .profile-manga { padding: 28px 0 34px 0 !important; }
+    body.idn-novel-info-page .idn-hero-top { gap: 28px !important; align-items: center !important; }
+    body.idn-novel-info-page .profile-manga .summary_image { flex: 0 0 185px !important; width: 185px !important; max-width: 185px !important; }
+    body.idn-novel-info-page .idn-hero-actions { flex-direction: row !important; align-items: center !important; max-width: 680px !important; }
+    body.idn-novel-info-page .idn-hero-actions #init-links.nav-links { flex: 1.3 1 0% !important; }
+    body.idn-novel-info-page .idn-hero-actions .manga-action { flex: 1 1 0% !important; }
+    body.idn-novel-info-page .idn-detail-section .post-content { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    body.idn-novel-info-page .related-manga .row.row-eq-height,
+    body.idn-novel-info-page .related-manga > .row { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 18px 16px !important; }
+}
+
+/* ==========================================================================
+   POLESAN MAJU SEKSI "REKOMENDASI SERUPA" (YOU MAY ALSO LIKE)
+   Berlaku untuk HP & PC | Mode Terang & Mode Gelap (body.text-ui-light)
+   ========================================================================== */
+
+body.single-wp-manga .related-manga,
+body.idn-novel-info-page .related-manga {
+    margin-top: 30px !important;
+    padding-top: 4px !important;
+    clear: both !important;
+}
+
+/* 1. Header Seksi Modern 1 Baris + Tombol Jelajah */
+body.single-wp-manga .related-manga .c-blog__heading,
+body.single-wp-manga .related-manga .c-blog__heading.style-2,
+body.idn-novel-info-page .related-manga .c-blog__heading,
+body.idn-novel-info-page .related-manga .c-blog__heading.style-2 {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 0 16px 0 !important;
+    padding: 0 0 12px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+body.text-ui-light.single-wp-manga .related-manga .c-blog__heading,
+body.text-ui-light.single-wp-manga .related-manga .c-blog__heading.style-2,
+body.text-ui-light.idn-novel-info-page .related-manga .c-blog__heading,
+body.text-ui-light.idn-novel-info-page .related-manga .c-blog__heading.style-2 {
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.single-wp-manga .related-manga .c-blog__heading h5,
+body.idn-novel-info-page .related-manga .c-blog__heading h5 {
+    margin: 0 !important;
+    font-size: 1.12rem !important;
+    font-weight: 800 !important;
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+    color: #0f172a !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+body.text-ui-light.single-wp-manga .related-manga .c-blog__heading h5,
+body.text-ui-light.idn-novel-info-page .related-manga .c-blog__heading h5 {
+    color: #f8fafc !important;
+}
+
+.idn-rel-more-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #0f172a !important;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none !important;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.idn-rel-more-btn:hover {
+    background: #e2e8f0;
+    transform: translateY(-1px);
+}
+
+body.text-ui-light .idn-rel-more-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f8fafc !important;
+}
+
+body.text-ui-light .idn-rel-more-btn:hover {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #38bdf8 !important;
+}
+
+/* 2. Grid Kartu Simetris (2 Kolom di HP, 4 Kolom di PC) */
+body.single-wp-manga .related-manga .row.row-eq-height,
+body.single-wp-manga .related-manga > .row,
+body.idn-novel-info-page .related-manga .row.row-eq-height,
+body.idn-novel-info-page .related-manga > .row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 12px !important;
+    margin: 0 !important;
+}
+
+body.single-wp-manga .related-manga .row > [class*="col-"],
+body.idn-novel-info-page .related-manga .row > [class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+@media (min-width: 992px) {
+    body.single-wp-manga .related-manga .row.row-eq-height,
+    body.single-wp-manga .related-manga > .row,
+    body.idn-novel-info-page .related-manga .row.row-eq-height,
+    body.idn-novel-info-page .related-manga > .row {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 18px 16px !important;
+    }
+}
+
+/* 3. Desain Kartu Rekomendasi Modern */
+body.single-wp-manga .related-manga .related-reading-wrap,
+body.idn-novel-info-page .related-manga .related-reading-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+body.single-wp-manga .related-manga .related-reading-wrap:hover,
+body.idn-novel-info-page .related-manga .related-reading-wrap:hover {
+    transform: translateY(-4px) !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12) !important;
+}
+
+body.text-ui-light.single-wp-manga .related-manga .related-reading-wrap,
+body.text-ui-light.idn-novel-info-page .related-manga .related-reading-wrap {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34) !important;
+}
+
+body.text-ui-light.single-wp-manga .related-manga .related-reading-wrap:hover,
+body.text-ui-light.idn-novel-info-page .related-manga .related-reading-wrap:hover {
+    border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+/* Sampul 3:4 + Lencana Status & Skor Rating */
+body.single-wp-manga .related-manga .related-reading-img,
+body.idn-novel-info-page .related-manga .related-reading-img {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    overflow: hidden !important;
+    background: #0f172a !important;
+}
+
+body.single-wp-manga .related-manga .related-reading-img a,
+body.idn-novel-info-page .related-manga .related-reading-img a {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+body.single-wp-manga .related-manga .related-reading-img img,
+body.idn-novel-info-page .related-manga .related-reading-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.35s ease !important;
+}
+
+body.single-wp-manga .related-manga .related-reading-wrap:hover .related-reading-img img,
+body.idn-novel-info-page .related-manga .related-reading-wrap:hover .related-reading-img img {
+    transform: scale(1.05) !important;
+}
+
+.idn-rel-status {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    z-index: 3;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.idn-rel-status.is-completed {
+    background: #059669;
+}
+
+.idn-rel-status.is-hiatus {
+    background: #d97706;
+}
+
+.idn-rel-rating {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(250, 204, 21, 0.42);
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.1;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.idn-rel-rating .idn-star {
+    color: #facc15;
+    font-size: 11px;
+}
+
+/* Badan Kartu: Judul 2 Baris + Metadata Ringkas */
+body.single-wp-manga .related-manga .related-reading-content,
+body.idn-novel-info-page .related-manga .related-reading-content {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 11px 12px 13px 12px !important;
+}
+
+body.single-wp-manga .related-manga .related-reading-content h5,
+body.idn-novel-info-page .related-manga .related-reading-content h5 {
+    margin: 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.36 !important;
+}
+
+body.single-wp-manga .related-manga .related-reading-content h5 a,
+body.idn-novel-info-page .related-manga .related-reading-content h5 a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+body.text-ui-light.single-wp-manga .related-manga .related-reading-content h5 a,
+body.text-ui-light.idn-novel-info-page .related-manga .related-reading-content h5 a {
+    color: #f8fafc !important;
+}
+
+body.single-wp-manga .related-manga .related-reading-content .post-on,
+body.idn-novel-info-page .related-manga .related-reading-content .post-on {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    color: #64748b !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+body.text-ui-light.single-wp-manga .related-manga .related-reading-content .post-on,
+body.text-ui-light.idn-novel-info-page .related-manga .related-reading-content .post-on {
+    color: #94a3b8 !important;
+}
+
+@media (max-width: 767px) {
+    body.single-wp-manga .related-manga .related-reading-content,
+    body.idn-novel-info-page .related-manga .related-reading-content {
+        padding: 10px 10px 12px 10px !important;
+    }
+
+    body.single-wp-manga .related-manga .related-reading-content h5,
+    body.idn-novel-info-page .related-manga .related-reading-content h5 {
+        font-size: 13px !important;
+    }
+
+    body.single-wp-manga .related-manga .related-reading-content .post-on,
+    body.idn-novel-info-page .related-manga .related-reading-content .post-on {
+        font-size: 11px !important;
+    }
+}

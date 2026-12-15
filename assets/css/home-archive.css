@@ -1,0 +1,1450 @@
+/* ========================================================
+   MODUL HALAMAN DEPAN, KATALOG, GENRE & TAG (IDNOVELAND)
+   ======================================================== */
+
+.idn-home-wrap {
+    padding: 24px 0 56px 0;
+    background-color: #f8fafc;
+    min-height: 70vh;
+}
+
+body.text-ui-light .idn-home-wrap {
+    background-color: #0b0f19;
+}
+
+.idn-container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+/* 1. HERO SPOTLIGHT */
+.idn-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+    margin-bottom: 22px;
+}
+
+.idn-hero__backdrop {
+    position: absolute;
+    inset: -20px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(26px) brightness(0.32);
+    transform: scale(1.08);
+    z-index: 1;
+}
+
+.idn-hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 28px 32px;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.78) 100%);
+}
+
+.idn-hero__cover {
+    flex: 0 0 165px;
+    width: 165px;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.25s ease;
+}
+
+.idn-hero__cover:hover { transform: translateY(-3px); }
+.idn-hero__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.idn-hero__info { flex: 1; min-width: 0; }
+.idn-hero__badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+.idn-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.idn-pill--accent { background: #ffffff; color: #0f172a; }
+.idn-pill--status { background: rgba(255, 255, 255, 0.12); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.16); }
+
+.idn-hero__title { margin: 0 0 10px 0; font-size: clamp(1.3rem, 2.2vw, 1.85rem); font-weight: 800; line-height: 1.28; }
+.idn-hero__title a { color: #ffffff !important; text-decoration: none !important; }
+
+.idn-hero__genres { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.idn-hero__genres a {
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+.idn-hero__genres a:hover { background: #ffffff; color: #0f172a !important; }
+
+.idn-hero__desc { margin: 0 0 18px 0; color: #cbd5e1; font-size: 14px; line-height: 1.6; max-width: 680px; }
+.idn-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.idn-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 10px;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.idn-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
+
+.idn-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background 0.2s ease;
+}
+.idn-btn-ghost:hover { background: rgba(255, 255, 255, 0.16) !important; }
+
+/* 2. BAR FILTER GENRE CEPAT */
+.idn-genre-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 14px 2px;
+    margin-bottom: 18px;
+    scrollbar-width: none;
+}
+.idn-genre-strip::-webkit-scrollbar { display: none; }
+
+.idn-genre-chip {
+    flex: 0 0 auto;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    background: #ffffff;
+    color: #334155 !important;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+.idn-genre-chip:hover,
+.idn-genre-chip.is-active { background: #0f172a !important; color: #ffffff !important; border-color: #0f172a !important; }
+
+body.text-ui-light .idn-genre-chip { background: #141926; color: #cbd5e1 !important; border-color: rgba(255, 255, 255, 0.09); }
+body.text-ui-light .idn-genre-chip:hover,
+body.text-ui-light .idn-genre-chip.is-active { background: #ffffff !important; color: #0f172a !important; border-color: #ffffff !important; }
+
+/* 3. HEADER SEKSI & HEADER KATALOG */
+.idn-section__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+body.text-ui-light .idn-section__head { border-bottom-color: rgba(255, 255, 255, 0.08); }
+
+.idn-section__title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.idn-section__title::before { content: ""; display: inline-block; width: 4px; height: 20px; border-radius: 4px; background: #0f172a; }
+body.text-ui-light .idn-section__title { color: #f8fafc; }
+body.text-ui-light .idn-section__title::before { background: #ffffff; }
+
+.idn-section__sub { margin: 4px 0 0 14px; font-size: 13px; color: #64748b; }
+body.text-ui-light .idn-section__sub { color: #94a3b8; }
+
+.idn-section__all { font-size: 13px; font-weight: 700; color: #0f172a !important; text-decoration: none !important; white-space: nowrap; }
+body.text-ui-light .idn-section__all { color: #e2e8f0 !important; }
+
+.idn-catalog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+.idn-catalog-count {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+.idn-catalog-title { margin: 0 0 6px 0; font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 800; color: #ffffff !important; line-height: 1.25; }
+.idn-catalog-desc { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
+.idn-catalog-sort { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; }
+.idn-catalog-sort label { margin: 0; font-size: 12.5px; font-weight: 600; color: #94a3b8; white-space: nowrap; }
+.idn-catalog-sort select {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+.idn-catalog-sort select option { background: #0f172a; color: #ffffff; }
+
+/* 4. GRID KARTU NOVEL */
+.idn-novel-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+
+.idn-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.idn-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12); border-color: #cbd5e1; }
+body.text-ui-light .idn-card { background: #141926; border-color: rgba(255, 255, 255, 0.07); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32); }
+body.text-ui-light .idn-card:hover { border-color: rgba(255, 255, 255, 0.18); }
+
+.idn-card__thumb { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: #0f172a; }
+.idn-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+.idn-card:hover .idn-card__thumb img { transform: scale(1.04); }
+
+.idn-card__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+}
+.idn-card__badge.is-completed { background: #059669; }
+
+.idn-card__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 13px 14px 13px; gap: 10px; }
+.idn-card__title { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.38; }
+.idn-card__title a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+body.text-ui-light .idn-card__title a { color: #f8fafc !important; }
+
+.idn-card__chapters { display: flex; flex-direction: column; gap: 6px; }
+.idn-ch-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+.idn-ch-pill:hover { background: #0f172a; border-color: #0f172a; }
+.idn-ch-pill__name { font-size: 12px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idn-ch-pill__time { flex: 0 0 auto; font-size: 10.5px; color: #64748b; }
+.idn-ch-pill:hover .idn-ch-pill__name,
+.idn-ch-pill:hover .idn-ch-pill__time { color: #ffffff; }
+
+body.text-ui-light .idn-ch-pill { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.07); }
+body.text-ui-light .idn-ch-pill__name { color: #e2e8f0; }
+body.text-ui-light .idn-ch-pill__time { color: #94a3b8; }
+body.text-ui-light .idn-ch-pill:hover { background: #ffffff; border-color: #ffffff; }
+body.text-ui-light .idn-ch-pill:hover .idn-ch-pill__name,
+body.text-ui-light .idn-ch-pill:hover .idn-ch-pill__time { color: #0f172a; }
+
+/* 5. PAGINATION & EMPTY STATE */
+.idn-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px; }
+.idn-pagination .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    background: #ffffff;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1;
+    transition: all 0.2s ease;
+}
+.idn-pagination .page-numbers.current,
+.idn-pagination .page-numbers:hover { background: #0f172a !important; color: #ffffff !important; border-color: #0f172a !important; }
+body.text-ui-light .idn-pagination .page-numbers { background: #141926; color: #e2e8f0 !important; border-color: rgba(255, 255, 255, 0.12); }
+body.text-ui-light .idn-pagination .page-numbers.current,
+body.text-ui-light .idn-pagination .page-numbers:hover { background: #ffffff !important; color: #0f172a !important; border-color: #ffffff !important; }
+
+.idn-empty-box { text-align: center; padding: 48px 20px; border-radius: 16px; background: #ffffff; border: 1px solid #e2e8f0; color: #475569; }
+body.text-ui-light .idn-empty-box { background: #141926; border-color: rgba(255, 255, 255, 0.08); color: #cbd5e1; }
+.idn-empty-box .idn-btn-primary { margin-top: 14px; background: #0f172a !important; color: #ffffff !important; }
+body.text-ui-light .idn-empty-box .idn-btn-primary { background: #ffffff !important; color: #0f172a !important; }
+
+/* 6. RESPONSIF TABLET & HP */
+@media (max-width: 1024px) {
+    .idn-novel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+    .idn-home-wrap { padding: 16px 0 44px 0; }
+    .idn-hero__inner { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px 18px; }
+    .idn-hero__cover { flex: none; width: 120px; }
+    .idn-hero__desc { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .idn-hero__actions { width: 100%; }
+    .idn-hero__actions a { flex: 1; }
+    .idn-catalog-head { flex-direction: column; align-items: flex-start; padding: 18px; gap: 14px; }
+    .idn-catalog-sort, .idn-catalog-sort select { width: 100%; }
+    .idn-novel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .idn-card__body { padding: 10px 10px 12px 10px; }
+    .idn-card__title { font-size: 13px; }
+}
+
+/* ========================================================
+   LENCANA NOMOR PERINGKAT (#1, #2, #3...) DI HALAMAN JELAJAH
+   Posisi kiri bawah sampul (tidak bertabrakan dengan badge status)
+   Berlaku untuk HP & PC (Mode Terang & Mode Gelap)
+   ======================================================== */
+.idn-card__rank {
+	position: absolute;
+	left: 10px;
+	bottom: 10px;
+	z-index: 3;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	padding: 4px 10px;
+	border-radius: 8px;
+	font-size: 12.5px;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	color: #ffffff;
+	background: rgba(15, 23, 42, 0.9);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+	backdrop-filter: blur(4px);
+}
+
+.idn-card__rank.is-top-1 {
+	background: linear-gradient(135deg, #f59e0b, #d97706);
+	border-color: rgba(254, 243, 199, 0.6);
+	color: #ffffff;
+}
+
+.idn-card__rank.is-top-2 {
+	background: linear-gradient(135deg, #94a3b8, #64748b);
+	border-color: rgba(241, 245, 249, 0.55);
+	color: #ffffff;
+}
+
+.idn-card__rank.is-top-3 {
+	background: linear-gradient(135deg, #d97706, #92400e);
+	border-color: rgba(253, 230, 138, 0.45);
+	color: #ffffff;
+}
+
+body.text-ui-light .idn-card__rank.is-normal {
+	background: rgba(20, 25, 38, 0.92);
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 767px) {
+	.idn-card__rank {
+		left: 8px;
+		bottom: 8px;
+		min-width: 30px;
+		padding: 3px 8px;
+		font-size: 11.5px;
+	}
+}
+
+/* ==========================================================================
+   ETALASE "SERI BARU" KHAS IDNOVELAND (HOMEPAGE CAROUSEL + MODE JELAJAH)
+   Responsif HP & PC | Mode Terang & Mode Gelap (body.text-ui-light)
+   ========================================================================== */
+
+.idn-new-track {
+    display: flex;
+    gap: 13px;
+    overflow-x: auto;
+    padding: 4px 2px 12px 2px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.idn-new-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Kartu Seri Baru (HP: 154px agar tampak ~2,2 kartu & jelas bisa digeser) */
+.idn-new-card {
+    flex: 0 0 154px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+@media (min-width: 768px) {
+    .idn-new-track {
+        gap: 16px;
+    }
+    .idn-new-card {
+        flex: 0 0 192px;
+    }
+}
+
+.idn-new-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+    border-color: #cbd5e1;
+}
+
+/* Sampul 3:4 + Lencana Kaca Gelap + Overlay Info Dasar */
+.idn-new-card__thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #0f172a;
+    text-decoration: none !important;
+}
+
+.idn-new-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.idn-new-card:hover .idn-new-card__thumb img {
+    transform: scale(1.05);
+}
+
+/* Lencana BARU Permanen (Frosted Navy + Titik Biru Sky Khas Idnoveland) */
+.idn-new-card__tag,
+.idn-card__new-tag {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    color: #f8fafc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.35);
+}
+
+.idn-new-card__tag {
+    top: 9px;
+    left: 9px;
+}
+
+.idn-card__new-tag {
+    left: 10px;
+    bottom: 10px;
+}
+
+@media (max-width: 767px) {
+    .idn-card__new-tag {
+        left: 8px;
+        bottom: 8px;
+    }
+}
+
+.idn-new-card__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+    flex-shrink: 0;
+}
+
+.idn-new-card__status {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    z-index: 3;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #059669;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.idn-new-card__status.is-hiatus {
+    background: #d97706;
+}
+
+/* Gradasi Halus di Bawah Sampul (Total Bab & Waktu Ditambahkan) */
+.idn-new-card__overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 24px 9px 8px 9px;
+    background: linear-gradient(to top, rgba(2, 6, 23, 0.92) 0%, rgba(2, 6, 23, 0.52) 58%, rgba(2, 6, 23, 0) 100%);
+    color: #f1f5f9;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.idn-new-card__ch {
+    white-space: nowrap;
+}
+
+.idn-new-card__time {
+    font-size: 10px;
+    font-weight: 500;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Badan Kartu Bawah (Tipe Novel, Judul 2 Baris, Genre) */
+.idn-new-card__body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 11px 12px 11px;
+}
+
+.idn-new-card__type {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #2563eb;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.idn-new-card__title {
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+}
+
+@media (min-width: 768px) {
+    .idn-new-card__title {
+        font-size: 13.8px !important;
+    }
+}
+
+.idn-new-card__title a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.idn-new-card__genre {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 11px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Info "Ditambahkan ... lalu" pada Kartu Halaman Jelajah Mode Seri Baru */
+.idn-card__added {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #2563eb;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Mode Gelap (body.text-ui-light) */
+body.text-ui-light .idn-new-card {
+    background: #141926;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+}
+
+body.text-ui-light .idn-new-card:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+body.text-ui-light .idn-new-card__type,
+body.text-ui-light .idn-card__added {
+    color: #38bdf8;
+}
+
+body.text-ui-light .idn-new-card__title a {
+    color: #f8fafc !important;
+}
+
+body.text-ui-light .idn-new-card__genre {
+    color: #94a3b8;
+}
+/* ========================================================
+   IDNOVELAND EFISIENSI TAHAP 1: HEADER SEKSI 1 BARIS & PADAT
+   ======================================================== */
+#idn-app-home .idn-section__head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 10px !important;
+}
+
+#idn-app-home .idn-section__title {
+    margin: 0 !important;
+    line-height: 1.25 !important;
+}
+
+#idn-app-home .idn-section__all {
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+}
+
+#idn-app-home .idn-section + .idn-section {
+    margin-top: 24px !important;
+}
+
+@media (min-width: 768px) {
+    #idn-app-home .idn-section + .idn-section {
+        margin-top: 30px !important;
+    }
+}
+
+#idn-app-catalog .idn-catalog-head.is-compact {
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 14px !important;
+}
+
+#idn-app-catalog .idn-catalog-head.is-compact .idn-catalog-title {
+    margin-bottom: 0 !important;
+}
+
+/* ========================================================
+   IDNOVELAND HERO SOROTAN: AMBIENT BLUR + AUTO-SWIPE SLIDER
+   HP & PC | Kompatibel Mode Terang & Mode Gelap
+   ======================================================== */
+#idn-app-home .idn-hero-slider {
+    position: relative !important;
+    margin-bottom: 18px !important;
+}
+
+#idn-app-home .idn-hero-viewport {
+    position: relative !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+}
+
+#idn-app-home .idn-hero-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 0 !important;
+}
+
+#idn-app-home .idn-hero-track::-webkit-scrollbar {
+    display: none !important;
+}
+
+#idn-app-home .idn-hero-slide {
+    position: relative !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+    background: #0f172a !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-sizing: border-box !important;
+}
+
+/* Latar sampul blur yang hidup (seperti pratinjau) */
+#idn-app-home .idn-hero-slide .idn-hero__backdrop {
+    position: absolute !important;
+    inset: -20px !important;
+    background-size: cover !important;
+    background-position: center 22% !important;
+    filter: blur(22px) saturate(1.25) brightness(0.62) !important;
+    transform: scale(1.1) !important;
+    opacity: 0.92 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Gradasi gelap halus dari bawah agar teks tajam terbaca */
+#idn-app-home .idn-hero-slide::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.18) 0%,
+        rgba(15, 23, 42, 0.62) 44%,
+        rgba(15, 23, 42, 0.94) 76%,
+        #0f172a 100%
+    ) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-hero__inner {
+    position: relative !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding: 18px !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-hero__cover {
+    width: 112px !important;
+    flex: 0 0 auto !important;
+    aspect-ratio: 3 / 4 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48) !important;
+    display: block !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-hero__cover img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-hero__info {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+/* Pil Status Tunggal: ● Sorotan · OnGoing */
+#idn-app-home .idn-hero-status-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 5px 12px !important;
+    border-radius: 999px !important;
+    background: rgba(15, 23, 42, 0.68) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    backdrop-filter: blur(8px) !important;
+    color: #f8fafc !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+#idn-app-home .idn-hero-status-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: #34d399 !important;
+    flex-shrink: 0 !important;
+}
+
+#idn-app-home .idn-hero-status-sep {
+    opacity: 0.55 !important;
+}
+
+#idn-app-home .idn-hero-status-pill.is-ongoing .idn-hero-status-val {
+    color: #6ee7b7 !important;
+}
+
+#idn-app-home .idn-hero-status-pill.is-completed .idn-hero-status-dot {
+    background: #38bdf8 !important;
+}
+
+#idn-app-home .idn-hero-status-pill.is-completed .idn-hero-status-val {
+    color: #7dd3fc !important;
+}
+
+#idn-app-home .idn-hero-status-pill.is-hiatus .idn-hero-status-dot {
+    background: #fbbf24 !important;
+}
+
+#idn-app-home .idn-hero-status-pill.is-hiatus .idn-hero-status-val {
+    color: #fde68a !important;
+}
+
+/* Judul & Genre Teks Ringan */
+#idn-app-home .idn-hero-slide .idn-hero__title {
+    margin: 2px 0 0 0 !important;
+    font-size: clamp(1.25rem, 4.4vw, 1.75rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-hero__title a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+#idn-app-home .idn-hero__genres-inline {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: rgba(203, 213, 225, 0.85) !important;
+}
+
+#idn-app-home .idn-hero__genres-inline a {
+    color: rgba(226, 232, 240, 0.88) !important;
+    text-decoration: none !important;
+}
+
+#idn-app-home .idn-hero__genres-inline a:hover {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}
+
+#idn-app-home .idn-hero__gsep {
+    opacity: 0.5 !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-hero__desc {
+    margin: 2px 0 0 0 !important;
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    color: rgba(226, 232, 240, 0.86) !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+/* Tombol Aksi: Baca Sekarang + Ch. XX -> */
+#idn-app-home .idn-hero-slide .idn-hero__actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin-top: 6px !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-btn-primary,
+#idn-app-home .idn-hero-slide .idn-btn-ghost {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 44px !important;
+    padding: 0 14px !important;
+    border-radius: 11px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    transition: opacity 0.16s ease, background-color 0.16s ease !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-btn-primary {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #ffffff !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-btn-ghost {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Indikator Titik di Bawah Slider */
+#idn-app-home .idn-hero-dots {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    margin-top: 10px !important;
+}
+
+#idn-app-home .idn-hero-dot {
+    width: 7px !important;
+    height: 7px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background: rgba(15, 23, 42, 0.22) !important;
+    cursor: pointer !important;
+    transition: width 0.22s ease, background-color 0.22s ease !important;
+}
+
+#idn-app-home .idn-hero-dot.is-active {
+    width: 22px !important;
+    background: #0f172a !important;
+}
+
+body.text-ui-light #idn-app-home .idn-hero-dot {
+    background: rgba(255, 255, 255, 0.22) !important;
+}
+
+body.text-ui-light #idn-app-home .idn-hero-dot.is-active {
+    background: #ffffff !important;
+}
+
+/* Tombol Panah Navigasi Khusus PC */
+#idn-app-home .idn-hero-nav {
+    display: none !important;
+}
+
+@media (min-width: 768px) {
+    #idn-app-home .idn-hero-slide::after {
+        background: linear-gradient(
+            90deg,
+            rgba(15, 23, 42, 0.92) 0%,
+            rgba(15, 23, 42, 0.78) 56%,
+            rgba(15, 23, 42, 0.42) 100%
+        ) !important;
+    }
+
+    #idn-app-home .idn-hero-slide .idn-hero__inner {
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 26px !important;
+        padding: 26px 56px 26px 32px !important;
+    }
+
+    #idn-app-home .idn-hero-slide .idn-hero__cover {
+        width: 158px !important;
+    }
+
+    #idn-app-home .idn-hero-slide .idn-hero__info {
+        flex: 1 1 auto !important;
+    }
+
+    #idn-app-home .idn-hero-slide .idn-hero__actions {
+        display: flex !important;
+        width: auto !important;
+        max-width: 380px !important;
+    }
+
+    #idn-app-home .idn-hero-slide .idn-btn-primary,
+    #idn-app-home .idn-hero-slide .idn-btn-ghost {
+        min-width: 150px !important;
+        padding: 0 20px !important;
+    }
+
+    #idn-app-home .idn-hero-nav {
+        position: absolute !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 4 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 50% !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        background: rgba(15, 23, 42, 0.58) !important;
+        backdrop-filter: blur(8px) !important;
+        color: #ffffff !important;
+        font-size: 20px !important;
+        line-height: 1 !important;
+        cursor: pointer !important;
+        opacity: 0.78 !important;
+        transition: opacity 0.16s ease, background-color 0.16s ease !important;
+    }
+
+    #idn-app-home .idn-hero-nav:hover {
+        opacity: 1 !important;
+        background: rgba(15, 23, 42, 0.88) !important;
+    }
+
+    #idn-app-home .idn-hero-nav--prev {
+        left: 12px !important;
+    }
+
+    #idn-app-home .idn-hero-nav--next {
+        right: 12px !important;
+    }
+}
+
+/* ========================================================
+   FIX EFEK BLUR SAMPUL SOROTAN (SOFT-FOCUS BOKEH SEPERTI ACUAN)
+   HP & PC | Mode Terang & Mode Gelap
+   ======================================================== */
+#idn-app-home .idn-hero-slide .idn-hero__inner {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+#idn-app-home .idn-hero-slide .idn-hero__backdrop {
+    inset: -10px !important;
+    background-position: center 18% !important;
+    filter: blur(7px) saturate(1.18) brightness(0.84) !important;
+    transform: scale(1.06) !important;
+    opacity: 1 !important;
+    z-index: 0 !important;
+}
+
+#idn-app-home .idn-hero-slide::after {
+    background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.05) 0%,
+        rgba(15, 23, 42, 0.18) 34%,
+        rgba(15, 23, 42, 0.86) 56%,
+        #0f172a 74%,
+        #0f172a 100%
+    ) !important;
+    z-index: 1 !important;
+}
+
+@media (min-width: 768px) {
+    #idn-app-home .idn-hero-slide .idn-hero__backdrop {
+        background-position: center 22% !important;
+        filter: blur(8px) saturate(1.18) brightness(0.82) !important;
+    }
+
+    #idn-app-home .idn-hero-slide::after {
+        background: linear-gradient(
+            90deg,
+            rgba(15, 23, 42, 0.86) 0%,
+            rgba(15, 23, 42, 0.66) 52%,
+            rgba(15, 23, 42, 0.16) 100%
+        ) !important;
+    }
+}
+
+/* ==========================================================================
+   LEADERBOARD RATING TERTINGGI (BERSIH, RAMAH MATA & MODERN)
+   Aktif khusus saat mode urutan Rating Tertinggi di /novel/
+   Berlaku untuk HP & PC | Mode Terang & Mode Gelap (body.text-ui-light)
+   ========================================================================== */
+.idn-rating-board {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.idn-rating-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.idn-rating-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+body.text-ui-light .idn-rating-card {
+    background: #141926;
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
+body.text-ui-light .idn-rating-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+/* Nomor Peringkat Tipografi Bersih */
+.idn-rating-card__rank {
+    flex: 0 0 30px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: #94a3b8;
+}
+
+.idn-rating-card__rank.is-top-1 { color: #d97706; font-size: 16px; }
+.idn-rating-card__rank.is-top-2 { color: #64748b; font-size: 15px; }
+.idn-rating-card__rank.is-top-3 { color: #b45309; font-size: 15px; }
+
+body.text-ui-light .idn-rating-card__rank { color: #64748b; }
+body.text-ui-light .idn-rating-card__rank.is-top-1 { color: #fbbf24; }
+body.text-ui-light .idn-rating-card__rank.is-top-2 { color: #cbd5e1; }
+body.text-ui-light .idn-rating-card__rank.is-top-3 { color: #f59e0b; }
+
+/* Sampul 3:4 Bersih Tanpa Tumpukan Badge */
+.idn-rating-card__thumb {
+    flex: 0 0 56px;
+    width: 56px;
+    aspect-ratio: 3 / 4;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+body.text-ui-light .idn-rating-card__thumb {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.idn-rating-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.idn-rating-card:hover .idn-rating-card__thumb img {
+    transform: scale(1.05);
+}
+
+/* Info Tengah (Judul, Status + Genre Ringkas, & Meter Skor) */
+.idn-rating-card__info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.idn-rating-card__title {
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #0f172a !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+body.text-ui-light .idn-rating-card__title {
+    color: #f8fafc !important;
+}
+
+.idn-rating-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.text-ui-light .idn-rating-card__meta {
+    color: #94a3b8;
+}
+
+.idn-rating-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #10b981;
+}
+
+.idn-rating-dot.is-completed {
+    background: #3b82f6;
+}
+
+.idn-rating-dot.is-hiatus {
+    background: #f59e0b;
+}
+
+/* Meter Bar Skor Minimalis */
+.idn-rating-bar {
+    width: 100%;
+    max-width: 150px;
+    height: 4px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin-top: 2px;
+}
+
+body.text-ui-light .idn-rating-bar {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.idn-rating-bar__fill {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+/* Pilar Skor di Sisi Kanan */
+.idn-rating-card__scorebox {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    padding-left: 12px;
+    border-left: 1px solid #f1f5f9;
+    min-width: 68px;
+}
+
+body.text-ui-light .idn-rating-card__scorebox {
+    border-left-color: rgba(255, 255, 255, 0.06);
+}
+
+.idn-rating-card__score {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: #0f172a;
+}
+
+body.text-ui-light .idn-rating-card__score {
+    color: #f8fafc;
+}
+
+.idn-rating-card__score .idn-star {
+    color: #f59e0b;
+    font-size: 14px;
+}
+
+body.text-ui-light .idn-rating-card__score .idn-star {
+    color: #fbbf24;
+}
+
+.idn-rating-card__votes {
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+body.text-ui-light .idn-rating-card__votes {
+    color: #94a3b8;
+}
+
+.idn-rating-card__scorebox.is-unrated .idn-rating-card__score {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Tampilan Tablet & PC: 2 Kolom Horizontal yang Lega */
+@media (min-width: 768px) {
+    .idn-rating-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .idn-rating-card {
+        padding: 14px 16px;
+        gap: 15px;
+    }
+
+    .idn-rating-card__thumb {
+        flex-basis: 64px;
+        width: 64px;
+    }
+
+    .idn-rating-card__title {
+        font-size: 14.5px !important;
+    }
+}
+
+/* ==========================================================================
+   FIX LEBAR KARTU LEADERBOARD RATING AGAR SKOR KANAN TIDAK TERPOTONG DI HP
+   Berlaku untuk HP & PC | Mode Terang & Mode Gelap (body.text-ui-light)
+   ========================================================================== */
+.idn-rating-board {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.idn-rating-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+.idn-rating-card__info {
+    flex: 1 1 0% !important;
+    width: 0 !important;
+    min-width: 0 !important;
+}
+
+.idn-rating-card__title,
+.idn-rating-card__meta {
+    max-width: 100% !important;
+}
+
+@media (max-width: 767px) {
+    .idn-rating-card {
+        padding: 10px 11px !important;
+        gap: 9px !important;
+    }
+
+    .idn-rating-card__rank {
+        flex: 0 0 24px !important;
+        font-size: 13px !important;
+    }
+
+    .idn-rating-card__rank.is-top-1 {
+        font-size: 14.5px !important;
+    }
+
+    .idn-rating-card__thumb {
+        flex: 0 0 48px !important;
+        width: 48px !important;
+    }
+
+    .idn-rating-card__title {
+        font-size: 13.5px !important;
+    }
+
+    .idn-rating-card__meta {
+        font-size: 11px !important;
+    }
+
+    .idn-rating-bar {
+        max-width: 115px !important;
+    }
+
+    .idn-rating-card__scorebox {
+        flex: 0 0 auto !important;
+        min-width: 56px !important;
+        padding-left: 9px !important;
+    }
+
+    .idn-rating-card__score {
+        font-size: 14.5px !important;
+    }
+
+    .idn-rating-card__votes {
+        font-size: 10.5px !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .idn-rating-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}

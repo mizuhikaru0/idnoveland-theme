@@ -1,0 +1,3391 @@
+@charset "UTF-8";
+
+/* ========================================================
+   MODUL HALAMAN BACA CHAPTER (IDNOVELAND) â€” VERSI BERSIH
+   HP & PC | Auto (Terang/Gelap), Putih, Sepia, AMOLED
+   ======================================================== */
+
+/* 1. TIPOGRAFI & KOLOM BACA IDEAL (708px) */
+.reading-content {
+    font-family: "Google Sans Flex", "Google Sans", "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(1.04rem, 1rem + 0.25vw, 1.15rem);
+    font-weight: 400;
+    line-height: 1.62;
+    letter-spacing: 0.005em;
+    font-variant-ligatures: none;
+    color: #1f1f1f;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+.reading-content .text-left {
+    max-width: 708px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.reading-content p {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    font-variant-ligatures: inherit;
+    color: inherit;
+    text-align: justify;
+    text-indent: 2em;
+    margin: 0 0 1.25em;
+    padding: 0;
+    overflow-wrap: break-word;
+}
+
+.reading-content p:first-child { text-indent: 0; }
+.reading-content strong, .reading-content b { font-weight: 540; }
+.reading-content h1, .text-left h1, .reading-content h2, .text-left h2 {
+    text-align: center !important;
+    line-height: 1.35;
+}
+
+/* Mode Gelap bawaan tema (Auto Dark) */
+body.text-ui-light .reading-content,
+body.text-ui-light .text-left,
+body.text-ui-light .reading-content p { color: #e3e3e3 !important; }
+
+body.text-ui-light .reading-content h1,
+body.text-ui-light .text-left h1,
+body.text-ui-light .reading-content h2,
+body.text-ui-light .text-left h2,
+body.text-ui-light h1#chapter-heading { color: #ffffff !important; }
+
+/* 2. BILAH PROGRES & ESTIMASI WAKTU BACA */
+.idn-read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: transparent;
+    z-index: 999999;
+    pointer-events: none;
+}
+
+.idn-read-progress__bar {
+    width: 0%;
+    height: 100%;
+    background: #0f172a;
+    transition: width 0.1s linear;
+}
+
+body.text-ui-light .idn-read-progress__bar,
+body.idn-paper-amoled .idn-read-progress__bar { background: #ffffff; }
+
+.idn-reader-meta {
+    max-width: 708px;
+    margin: 0 auto 20px auto;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+body.text-ui-light .idn-reader-meta {
+    background: #141926;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+}
+
+/* 3. NAVIGASI CHAPTER ATAS & BAWAH (TANPA KOTAK BERTUMPUK) */
+#manga-reading-nav-head,
+#manga-reading-nav-foot {
+    max-width: 740px !important;
+    margin: 18px auto !important;
+    padding: 14px 16px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Bersihkan border & background di elemen anak agar tidak muncul kotak bertumpuk */
+#manga-reading-nav-head > div,
+#manga-reading-nav-foot > div,
+body:has(.reading-content) .entry-header,
+body:has(.reading-content) .entry-header_wrap,
+body:has(.reading-content) .c-breadcrumb-wrapper {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+body.text-ui-light #manga-reading-nav-head,
+body.text-ui-light #manga-reading-nav-foot {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.text-ui-light #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li,
+body.text-ui-light #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li a {
+    color: #cbd5e1 !important;
+}
+
+/* Dropdown & tombol Prev/Next bawaan */
+.wp-manga-nav .select-view select,
+.wp-manga-nav .c-selectpicker select,
+.wp-manga-nav select.single-chapter-select {
+    height: 40px !important;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 0 12px !important;
+}
+
+body.text-ui-light .wp-manga-nav .select-view select,
+body.text-ui-light .wp-manga-nav .c-selectpicker select,
+body.text-ui-light .wp-manga-nav select.single-chapter-select {
+    background-color: #0f172a !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f8fafc !important;
+}
+
+.wp-manga-nav .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+}
+
+.wp-manga-nav .nav-links .nav-previous,
+.wp-manga-nav .nav-links .nav-next {
+    flex: 1 1 0% !important;
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.wp-manga-nav .nav-links a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 40px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    background: #0f172a !important;
+    color: #ffffff !important;
+    border: 1px solid #0f172a !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+body.text-ui-light .wp-manga-nav .nav-links a {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* 4. SEMBUNYIKAN ELEMEN BAWAAN YANG MENGGANGGU DI HALAMAN BACA */
+.idn-scene-pin,
+.idn-scene-editor,
+body:has(.reading-content) .go-to-top,
+body:has(.reading-content) .reading-settings,
+body:has(.reading-content) .c-reading-settings,
+body:has(.reading-content) .wp-manga-reading-settings,
+body:has(.reading-content) .btn-reading-settings,
+body:has(.reading-content) .c-float-nav,
+body:has(.reading-content) .floating-nav,
+body:has(.reading-content) #reading-settings,
+body:has(.reading-content) [class*="gear"],
+body:has(.reading-content) .fa-cog,
+body:has(.reading-content) a:has(.fa-cog),
+body:has(.reading-content) button:has(.fa-cog),
+body:has(.reading-content) div:has(> a > .fa-cog),
+body:has(.reading-content) div:has(> button > .fa-cog),
+#manga-reading-nav-head .toggle-contrast,
+#manga-reading-nav-head .body-schema-toggle,
+#manga-reading-nav-head .schema-toggle,
+#manga-reading-nav-head [class*="contrast"],
+#manga-reading-nav-head .fa-info-circle,
+#manga-reading-nav-head .ion-ios-information-circle-outline,
+#manga-reading-nav-foot [class*="contrast"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body:has(.reading-content) footer.site-footer {
+    padding-bottom: 68px !important;
+}
+
+/* 5. BOTTOM BAR (OTOMATIS RATA 5 ATAU 6 TOMBOL) & BOTTOM SHEET */
+.idn-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 999990;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+}
+.idn-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+.idn-bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999999 !important;
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: minmax(0, 1fr) !important;
+    align-items: center;
+    height: 60px;
+    padding: 0 4px;
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid #e2e8f0;
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(12px);
+    transform: translateY(0);
+    transition: transform 0.25s ease;
+    font-family: "Inter", sans-serif;
+    box-sizing: border-box;
+}
+.idn-bottom-bar.is-hidden { transform: translateY(115%); }
+
+.idn-bar-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 48px;
+    padding: 0 2px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #334155;
+    cursor: pointer;
+    min-width: 0;
+}
+.idn-bar-btn:hover:not(:disabled),
+.idn-bar-btn.is-active { background: #f1f5f9; color: #0f172a; }
+.idn-bar-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.idn-bar-icon { font-size: 17px; font-weight: 700; line-height: 1.1; }
+.idn-bar-icon--aa { font-size: 14.5px; font-weight: 800; }
+.idn-bar-label { font-size: 10px; font-weight: 600; line-height: 1; white-space: nowrap; }
+
+.idn-bottom-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 60px;
+    z-index: 999998 !important;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 10px 18px 20px 18px;
+    border-radius: 20px 20px 0 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-bottom: none;
+    box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.16);
+    color: #0f172a;
+    font-family: "Inter", sans-serif;
+    box-sizing: border-box;
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.idn-bottom-sheet.is-open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.idn-sheet-handle { width: 38px; height: 4px; border-radius: 999px; background: #cbd5e1; margin: 0 auto 12px auto; }
+.idn-sheet-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; }
+.idn-sheet-title { font-size: 14.5px; font-weight: 800; }
+.idn-sheet-title small { font-weight: 600; opacity: 0.65; margin-left: 4px; }
+.idn-sheet-head-actions { display: flex; align-items: center; gap: 10px; }
+.idn-sheet-reset { background: transparent; border: none; color: #64748b; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.idn-sheet-close { width: 30px; height: 30px; border-radius: 50%; border: none; background: #f1f5f9; color: #475569; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+.idn-panel-row { margin-bottom: 12px; }
+.idn-panel-row:last-child { margin-bottom: 0; }
+.idn-panel-label { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #64748b; margin-bottom: 6px; }
+.idn-panel-controls, .idn-panel-papers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: center; }
+.idn-panel-papers { grid-template-columns: repeat(4, 1fr); }
+.idn-panel-controls button, .idn-panel-papers button { height: 34px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 12px; font-weight: 700; cursor: pointer; }
+#idn-size-val { text-align: center; font-size: 12.5px; font-weight: 700; }
+.idn-panel-controls button.is-active, .idn-panel-papers button.is-active { background: #0f172a !important; border-color: #0f172a !important; color: #ffffff !important; }
+.idn-panel-papers button.swatch-sepia:not(.is-active) { background: #f6efe2 !important; color: #3b2f24 !important; border-color: #d2c0a3 !important; }
+.idn-panel-papers button.swatch-amoled:not(.is-active) { background: #050505 !important; color: #f4f4f5 !important; border-color: #3f3f46 !important; }
+
+/* Daftar Chapter Cepat & Glosarium */
+.idn-quick-search { width: 100% !important; height: 36px !important; padding: 0 12px !important; margin-bottom: 10px !important; border-radius: 9px !important; border: 1px solid #cbd5e1 !important; background: #f8fafc !important; color: #0f172a !important; font-size: 13px !important; box-sizing: border-box !important; }
+.idn-quick-chap-list { max-height: 42vh; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+.idn-quick-chap-item { width: 100%; text-align: left; padding: 8px 11px; border-radius: 8px; border: 1px solid transparent; background: #f8fafc; color: #1e293b; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idn-quick-chap-item.is-current { background: #0f172a; color: #ffffff; }
+
+.idn-term-replaced { border-bottom: 1px dashed currentColor; padding-bottom: 1px; }
+.idn-glossary-status-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid #0f172a; background: #0f172a; color: #ffffff; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.idn-glossary-status-btn.is-off { background: transparent; color: #64748b; border-color: #cbd5e1; }
+.idn-glossary-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+.idn-glossary-form::after { content: "Tersimpan di layar Anda & terkirim ke antrean koreksi admin."; display: block; width: 100%; flex-basis: 100%; margin-top: 4px; font-size: 11px; opacity: 0.72; }
+.idn-glossary-form input { flex: 1 1 0%; min-width: 0; height: 36px !important; padding: 0 10px !important; margin: 0 !important; border-radius: 8px !important; border: 1px solid #cbd5e1 !important; background: #f8fafc !important; color: #0f172a !important; font-size: 12.5px !important; box-sizing: border-box !important; }
+.idn-glossary-add-btn { height: 36px; padding: 0 12px; border: none; border-radius: 8px; background: #0f172a; color: #ffffff; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.idn-glossary-list { max-height: 36vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.idn-glossary-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; }
+.idn-glossary-del { border: none; background: transparent; color: #dc2626; font-size: 12px; font-weight: 700; cursor: pointer; }
+.idn-glossary-empty { text-align: center; padding: 14px 10px; font-size: 12.5px; color: #64748b; }
+
+/* Penanda Paragraf (Long-press) */
+.idn-scene-p { position: relative; -webkit-touch-callout: none; transition: background-color 0.18s ease; }
+.idn-scene-p.is-longpress-holding { background-color: rgba(99, 102, 241, 0.12); border-radius: 8px; }
+.idn-scene-p.has-scene-bookmark { border-left: 2px solid rgba(99, 102, 241, 0.45) !important; padding-left: 10px !important; }
+.idn-scene-note-badge { display: inline-block !important; margin-top: 4px !important; padding: 2px 8px !important; border-radius: 6px !important; background: rgba(99, 102, 241, 0.08) !important; font-size: 11.5px !important; font-weight: 500 !important; text-indent: 0 !important; }
+.idn-lp-toast { position: fixed; left: 50%; bottom: 78px; transform: translate(-50%, 10px); z-index: 999999; padding: 7px 14px; border-radius: 999px; background: #0f172a; color: #ffffff; font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+.idn-lp-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* 6. YOU MAY ALSO LIKE (GRID 3:4 SERAGAM DI HALAMAN BACA) */
+body:has(.reading-content) .related-manga { margin-top: 26px !important; }
+body:has(.reading-content) .related-manga .row.row-eq-height,
+body:has(.reading-content) .related-manga > .row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px 12px !important; margin: 0 !important; }
+body:has(.reading-content) .related-manga .row::before,
+body:has(.reading-content) .related-manga .row::after { display: none !important; content: none !important; }
+body:has(.reading-content) .related-manga .related-reading-wrap { width: 100% !important; max-width: 100% !important; display: flex !important; flex-direction: column !important; padding: 0 0 12px 0 !important; margin: 0 !important; background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 14px !important; overflow: hidden !important; }
+body:has(.reading-content) .related-manga .related-reading-img { width: 100% !important; max-width: 100% !important; float: none !important; margin: 0 !important; aspect-ratio: 3 / 4 !important; overflow: hidden !important; }
+body:has(.reading-content) .related-manga .related-reading-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+body:has(.reading-content) .related-manga .related-reading-content { width: 100% !important; float: none !important; padding: 10px 12px 4px 12px !important; }
+body:has(.reading-content) .related-manga .widget-title { margin: 0 0 4px 0 !important; font-size: 13.5px !important; font-weight: 700 !important; line-height: 1.35 !important; }
+body:has(.reading-content) .related-manga .widget-title a { color: #0f172a !important; text-decoration: none !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+body:has(.reading-content) .related-manga .post-on { font-size: 11.5px !important; color: #64748b !important; margin: 0 !important; }
+
+/* 7. ADAPTASI MODE GELAP BAWAAN TEMA (body.text-ui-light) */
+body.text-ui-light .idn-bottom-bar,
+body.text-ui-light .idn-bottom-sheet { background: rgba(20, 25, 38, 0.97); border-color: rgba(255, 255, 255, 0.1); color: #f8fafc; }
+body.text-ui-light .idn-bar-btn { color: #cbd5e1; }
+body.text-ui-light .idn-bar-btn:hover:not(:disabled),
+body.text-ui-light .idn-bar-btn.is-active { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+body.text-ui-light .idn-sheet-head { border-bottom-color: rgba(255, 255, 255, 0.08); }
+body.text-ui-light .idn-sheet-close { background: rgba(255, 255, 255, 0.08); color: #e2e8f0; }
+body.text-ui-light .idn-panel-controls button,
+body.text-ui-light .idn-panel-papers button { background: #0f172a; border-color: rgba(255, 255, 255, 0.12); color: #e2e8f0; }
+body.text-ui-light .idn-panel-controls button.is-active,
+body.text-ui-light .idn-panel-papers button.is-active { background: #ffffff !important; border-color: #ffffff !important; color: #0f172a !important; }
+body.text-ui-light .idn-quick-search,
+body.text-ui-light .idn-glossary-form input { background: #0f172a !important; border-color: rgba(255, 255, 255, 0.14) !important; color: #f8fafc !important; }
+body.text-ui-light .idn-quick-chap-item,
+body.text-ui-light .idn-glossary-item { background: rgba(255, 255, 255, 0.04); color: #e2e8f0; border-color: rgba(255, 255, 255, 0.08); }
+body.text-ui-light .idn-quick-chap-item.is-current,
+body.text-ui-light .idn-glossary-add-btn,
+body.text-ui-light .idn-glossary-status-btn { background: #ffffff; border-color: #ffffff; color: #0f172a; }
+body.text-ui-light .idn-glossary-status-btn.is-off { background: transparent; color: #94a3b8; border-color: rgba(255, 255, 255, 0.2); }
+body.text-ui-light:has(.reading-content) .related-manga .related-reading-wrap { background: #141926 !important; border-color: rgba(255, 255, 255, 0.08) !important; }
+body.text-ui-light:has(.reading-content) .related-manga .widget-title a { color: #f8fafc !important; }
+body.text-ui-light:has(.reading-content) .related-manga .post-on { color: #94a3b8 !important; }
+
+/* ========================================================
+   8. TEMA KERTAS BACA: PUTIH, SEPIA & GELAP PEKAT (AMOLED)
+   (Menyeluruh dari judul atas sampai komentar & related bawah)
+   ======================================================== */
+
+/* --- A. KERTAS PUTIH --- */
+body.idn-paper-white, body.idn-paper-white .site-content, body.idn-paper-white .c-page-content,
+body.idn-paper-white .content-area, body.idn-paper-white .c-blog-post, body.idn-paper-white .reading-content {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+}
+body.idn-paper-white .reading-content p,
+body.idn-paper-white .reading-content .text-left { color: #1e293b !important; }
+body.idn-paper-white h1#chapter-heading,
+body.idn-paper-white .reading-content h1,
+body.idn-paper-white .reading-content h2,
+body.idn-paper-white .c-blog__heading .h4,
+body.idn-paper-white .c-blog__heading h4,
+body.idn-paper-white .comments-area .comment-reply-title { color: #0f172a !important; }
+body.idn-paper-white #manga-reading-nav-head,
+body.idn-paper-white #manga-reading-nav-foot,
+body.idn-paper-white .idn-bottom-bar,
+body.idn-paper-white .idn-bottom-sheet,
+body.idn-paper-white #manga-discussion,
+body.idn-paper-white .comments-area { background: #ffffff !important; border-color: #e2e8f0 !important; color: #0f172a !important; }
+body.idn-paper-white .idn-reader-meta { background: #f1f5f9 !important; border-color: #e2e8f0 !important; color: #475569 !important; }
+body.idn-paper-white .idn-bar-btn { color: #334155 !important; }
+
+/* --- B. KERTAS SEPIA --- */
+body.idn-paper-sepia, body.idn-paper-sepia .site-content, body.idn-paper-sepia .c-page-content,
+body.idn-paper-sepia .content-area, body.idn-paper-sepia .c-blog-post, body.idn-paper-sepia .reading-content {
+    background-color: #f6efe2 !important;
+    color: #3b2f24 !important;
+}
+body.idn-paper-sepia .reading-content p,
+body.idn-paper-sepia .reading-content .text-left { color: #3b2f24 !important; }
+body.idn-paper-sepia h1#chapter-heading,
+body.idn-paper-sepia .reading-content h1,
+body.idn-paper-sepia .reading-content h2,
+body.idn-paper-sepia .c-blog__heading .h4,
+body.idn-paper-sepia .c-blog__heading h4,
+body.idn-paper-sepia .comments-area .comment-reply-title,
+body.idn-paper-sepia .related-manga .widget-title a { color: #2b2118 !important; }
+body.idn-paper-sepia .c-blog__heading .h4::before,
+body.idn-paper-sepia .c-blog__heading h4::before { background: #4a3728 !important; }
+body.idn-paper-sepia #manga-reading-nav-head,
+body.idn-paper-sepia #manga-reading-nav-foot,
+body.idn-paper-sepia .idn-reader-meta,
+body.idn-paper-sepia .idn-bottom-bar,
+body.idn-paper-sepia .idn-bottom-sheet,
+body.idn-paper-sepia #manga-discussion,
+body.idn-paper-sepia .comments-area,
+body.idn-paper-sepia .related-manga .related-reading-wrap {
+    background: #efe5d3 !important;
+    border-color: #dac9ad !important;
+    color: #3b2f24 !important;
+}
+body.idn-paper-sepia #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li,
+body.idn-paper-sepia #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li a,
+body.idn-paper-sepia .idn-bar-btn,
+body.idn-paper-sepia .related-manga .post-on { color: #5c4938 !important; }
+body.idn-paper-sepia .wp-manga-nav .nav-links a,
+body.idn-paper-sepia #commentform input[type="submit"],
+body.idn-paper-sepia .idn-panel-controls button.is-active,
+body.idn-paper-sepia .idn-panel-papers button.is-active,
+body.idn-paper-sepia .idn-glossary-status-btn,
+body.idn-paper-sepia .idn-glossary-add-btn { background: #4a3728 !important; border-color: #4a3728 !important; color: #f6efe2 !important; }
+body.idn-paper-sepia #commentform textarea,
+body.idn-paper-sepia #commentform input[type="text"] { background: #f6efe2 !important; border-color: #d2c0a3 !important; color: #3b2f24 !important; }
+
+/* --- C. KERTAS GELAP PEKAT (AMOLED #050505) --- */
+body.idn-paper-amoled, body.idn-paper-amoled .site-content, body.idn-paper-amoled .c-page-content,
+body.idn-paper-amoled .content-area, body.idn-paper-amoled .c-blog-post, body.idn-paper-amoled .reading-content {
+    background-color: #050505 !important;
+    color: #d4d4d8 !important;
+}
+body.idn-paper-amoled .reading-content p,
+body.idn-paper-amoled .reading-content .text-left { color: #d4d4d8 !important; }
+
+/* Pastikan SEMUA judul, sub-judul, tag & teks komentar terang di atas #050505 */
+body.idn-paper-amoled h1#chapter-heading,
+body.idn-paper-amoled .entry-header h1,
+body.idn-paper-amoled .reading-content h1,
+body.idn-paper-amoled .reading-content h2,
+body.idn-paper-amoled .c-blog__heading .h4,
+body.idn-paper-amoled .c-blog__heading h4,
+body.idn-paper-amoled .c-blog__heading h2,
+body.idn-paper-amoled .comments-title,
+body.idn-paper-amoled .comment-reply-title,
+body.idn-paper-amoled #reply-title,
+body.idn-paper-amoled .related-manga .widget-title a {
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled .c-blog__heading .h4::before,
+body.idn-paper-amoled .c-blog__heading h4::before,
+body.idn-paper-amoled .c-blog__heading h2::before {
+    background: #ffffff !important;
+}
+
+body.idn-paper-amoled .c-blog__heading,
+body.idn-paper-amoled .c-blog__heading.style-2 {
+    background: transparent !important;
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.idn-paper-amoled .tags-manga,
+body.idn-paper-amoled .tags-manga h5,
+body.idn-paper-amoled .tags-manga a,
+body.idn-paper-amoled .related-manga .post-on,
+body.idn-paper-amoled #respond .logged-in-as,
+body.idn-paper-amoled #respond .logged-in-as a,
+body.idn-paper-amoled #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li,
+body.idn-paper-amoled #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li a {
+    color: #a1a1aa !important;
+}
+
+/* Kartu & panel seragam gelap (#111114) */
+body.idn-paper-amoled #manga-reading-nav-head,
+body.idn-paper-amoled #manga-reading-nav-foot,
+body.idn-paper-amoled .idn-reader-meta,
+body.idn-paper-amoled .idn-bottom-bar,
+body.idn-paper-amoled .idn-bottom-sheet,
+body.idn-paper-amoled #manga-discussion,
+body.idn-paper-amoled .comments-area,
+body.idn-paper-amoled #respond,
+body.idn-paper-amoled .related-manga .related-reading-wrap {
+    background: #111114 !important;
+    background-color: #111114 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #e4e4e7 !important;
+    box-shadow: none !important;
+}
+
+body.idn-paper-amoled #manga-reading-nav-head a,
+body.idn-paper-amoled #manga-reading-nav-head button,
+body.idn-paper-amoled .wp-manga-nav .nav-links a,
+body.idn-paper-amoled .idn-panel-controls button,
+body.idn-paper-amoled .idn-panel-papers button,
+body.idn-paper-amoled .idn-quick-chap-item,
+body.idn-paper-amoled .idn-glossary-item {
+    background: #18181b !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled .idn-bar-btn { color: #d4d4d8 !important; }
+body.idn-paper-amoled .idn-bar-btn:hover:not(:disabled),
+body.idn-paper-amoled .idn-bar-btn.is-active { background: rgba(255, 255, 255, 0.1) !important; color: #ffffff !important; }
+body.idn-paper-amoled .idn-sheet-head { border-bottom-color: rgba(255, 255, 255, 0.1) !important; }
+body.idn-paper-amoled .idn-sheet-close { background: rgba(255, 255, 255, 0.1) !important; color: #e4e4e7 !important; }
+
+body.idn-paper-amoled #commentform textarea,
+body.idn-paper-amoled #commentform input[type="text"],
+body.idn-paper-amoled #commentform input[type="email"],
+body.idn-paper-amoled .idn-quick-search,
+body.idn-paper-amoled .idn-glossary-form input {
+    background: #050505 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled #commentform input[type="submit"],
+body.idn-paper-amoled #commentform .submit,
+body.idn-paper-amoled .idn-panel-controls button.is-active,
+body.idn-paper-amoled .idn-panel-papers button.is-active,
+body.idn-paper-amoled .idn-quick-chap-item.is-current,
+body.idn-paper-amoled .idn-glossary-add-btn,
+body.idn-paper-amoled .idn-glossary-status-btn {
+    background: #f4f4f5 !important;
+    border-color: #f4f4f5 !important;
+    color: #050505 !important;
+}
+
+/* 9. PENYESUAIAN LAYAR PC / LAPTOP (â‰¥ 992px) */
+@media (min-width: 992px) {
+    .idn-bottom-bar {
+        max-width: 540px;
+        margin: 0 auto;
+        bottom: 16px;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+    }
+    .idn-bottom-bar.is-hidden { transform: translateY(140%); }
+    .idn-bottom-sheet { bottom: 84px; max-width: 540px; border-radius: 18px; border-bottom: 1px solid #e2e8f0; }
+    .idn-lp-toast { bottom: 90px; }
+    body:has(.reading-content) .related-manga .row.row-eq-height,
+    body:has(.reading-content) .related-manga > .row {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 18px 16px !important;
+    }
+}
+
+/* ========================================================
+   POLESAN NAVIGASI HEADER CHAPTER (#manga-reading-nav-head)
+   Kompak, 1 Baris Breadcrumb, Bebas Tombol Hantu | 5 Mode
+   ======================================================== */
+
+/* 1. Wadah Kartu Utama */
+#manga-reading-nav-head {
+    max-width: 708px !important;
+    margin: 12px auto 14px auto !important;
+    padding: 12px 14px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+    box-sizing: border-box !important;
+}
+
+#manga-reading-nav-head .wp-manga-nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#manga-reading-nav-head .entry-header_wrap {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 2. Tata Letak Breadcrumb & Action Icons */
+#manga-reading-nav-head .c-breadcrumb-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Breadcrumb: Rapi 1 Baris Rata Kiri dengan Ellipsis untuk Judul Panjang */
+#manga-reading-nav-head .c-breadcrumb {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 10px 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    text-align: left !important;
+}
+
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    list-style: none !important;
+    overflow: hidden !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+}
+
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    color: #64748b !important;
+}
+
+/* Judul novel (item ke-2) otomatis memendek dengan "..." jika terlalu panjang */
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li:nth-child(2) {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li:nth-child(2) a {
+    display: block !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* Ganti pemisah "/" bawaan yang berantakan menjadi "â€º" yang bersih */
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li::before,
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li::after {
+    display: none !important;
+    content: none !important;
+}
+
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li + li::before {
+    display: inline-block !important;
+    content: "â€º" !important;
+    margin-right: 6px !important;
+    padding: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+}
+
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li a {
+    color: #64748b !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease !important;
+}
+
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li a:hover {
+    color: #0f172a !important;
+}
+
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li.active {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+}
+
+/* 3. Tombol Aksi (+, -, Bookmark) & Hapus Total Lingkaran Kosong Contrast */
+#manga-reading-nav-head .action-icon {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+#manga-reading-nav-head .action-icon ul.action_list_icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+#manga-reading-nav-head .action-icon ul.action_list_icon li {
+    display: inline-flex !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* FIX UTAMA: Hapus seluruh <li> tombol contrast agar tidak jadi lingkaran kosong */
+#manga-reading-nav-head .action-icon ul.action_list_icon li:has([data-action="toggle-contrast"]),
+#manga-reading-nav-head .action-icon a[data-action="toggle-contrast"] {
+    display: none !important;
+}
+
+#manga-reading-nav-head .action-icon ul.action_list_icon li a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #334155 !important;
+    font-size: 16px !important;
+    text-decoration: none !important;
+    transition: all 0.18s ease !important;
+}
+
+#manga-reading-nav-head .action-icon ul.action_list_icon li a:hover {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+}
+
+/* 4. Dropdown Pilih Chapter (.select-view) */
+#manga-reading-nav-head .select-view {
+    flex: 1 1 160px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#manga-reading-nav-head .select-view .c-selectpicker,
+#manga-reading-nav-head .select-view label {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#manga-reading-nav-head .select-view select.single-chapter-select {
+    width: 100% !important;
+    height: 38px !important;
+    padding: 0 32px 0 12px !important;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+}
+
+/* 5. Tombol Navigasi Prev & Next (Seragam Tinggi 38px) */
+#manga-reading-nav-head .select-pagination {
+    flex: 0 0 auto !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+}
+
+#manga-reading-nav-head .select-pagination .nav-links {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#manga-reading-nav-head .select-pagination .nav-previous,
+#manga-reading-nav-head .select-pagination .nav-next {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+#manga-reading-nav-head .select-pagination .nav-links a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 44px !important;
+    height: 38px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    background: #0f172a !important;
+    border: 1px solid #0f172a !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    transition: all 0.18s ease !important;
+}
+
+#manga-reading-nav-head .select-pagination .nav-links a:hover {
+    background: #1e293b !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ========================================================
+   PENYESUAIAN BARIS KONTROL (HP & PC)
+   Jika .select-view disembunyikan, Action Icons & Prev/Next
+   tetap rapi berdampingan di 1 baris yang seimbang
+   ======================================================== */
+#manga-reading-nav-head .wp-manga-nav {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+#manga-reading-nav-head .entry-header_wrap {
+    display: contents !important;
+}
+
+#manga-reading-nav-head .c-breadcrumb-wrapper {
+    display: contents !important;
+}
+
+#manga-reading-nav-head .c-breadcrumb {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+}
+
+#manga-reading-nav-head .action-icon {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+}
+
+#manga-reading-nav-head .select-view {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+}
+
+#manga-reading-nav-head .select-pagination {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+    margin: 0 !important;
+}
+
+/* Pada layar HP sangat sempit (< 460px), dropdown pindah ke baris 3 penuh agar tidak terjepit */
+@media (max-width: 460px) {
+    #manga-reading-nav-head .wp-manga-nav {
+        grid-template-columns: 1fr auto !important;
+    }
+    #manga-reading-nav-head .action-icon {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+    }
+    #manga-reading-nav-head .select-pagination {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+    }
+    #manga-reading-nav-head .select-view {
+        grid-column: 1 / -1 !important;
+        grid-row: 3 !important;
+    }
+}
+
+/* ========================================================
+   SINKRONISASI TEMA: GELAP, PUTIH, SEPIA & AMOLED
+   ======================================================== */
+
+/* Mode Gelap Standar (body.text-ui-light) */
+body.text-ui-light #manga-reading-nav-head {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+}
+body.text-ui-light #manga-reading-nav-head .c-breadcrumb {
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.text-ui-light #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li,
+body.text-ui-light #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li a {
+    color: #94a3b8 !important;
+}
+body.text-ui-light #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li a:hover,
+body.text-ui-light #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li.active {
+    color: #f8fafc !important;
+}
+body.text-ui-light #manga-reading-nav-head .action-icon ul.action_list_icon li a {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #e2e8f0 !important;
+}
+body.text-ui-light #manga-reading-nav-head .action-icon ul.action_list_icon li a:hover {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #0f172a !important;
+}
+body.text-ui-light #manga-reading-nav-head .select-view select.single-chapter-select {
+    background-color: #0f172a !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #f8fafc !important;
+}
+body.text-ui-light #manga-reading-nav-head .select-pagination .nav-links a {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f8fafc !important;
+}
+body.text-ui-light #manga-reading-nav-head .select-pagination .nav-links a:hover {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+/* Mode Kertas AMOLED (body.idn-paper-amoled) */
+body.idn-paper-amoled #manga-reading-nav-head,
+body.text-ui-light.idn-paper-amoled #manga-reading-nav-head {
+    background: #111114 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none !important;
+}
+body.idn-paper-amoled #manga-reading-nav-head .c-breadcrumb,
+body.text-ui-light.idn-paper-amoled #manga-reading-nav-head .c-breadcrumb {
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.idn-paper-amoled #manga-reading-nav-head .action-icon ul.action_list_icon li a,
+body.idn-paper-amoled #manga-reading-nav-head .select-pagination .nav-links a {
+    background: #1c1c21 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #f4f4f5 !important;
+}
+body.idn-paper-amoled #manga-reading-nav-head .select-view select.single-chapter-select {
+    background-color: #09090b !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f4f4f5 !important;
+}
+
+/* Mode Kertas Sepia (body.idn-paper-sepia) */
+body.idn-paper-sepia #manga-reading-nav-head,
+body.text-ui-light.idn-paper-sepia #manga-reading-nav-head {
+    background: #efe5d3 !important;
+    border-color: #dac9ad !important;
+    box-shadow: none !important;
+}
+body.idn-paper-sepia #manga-reading-nav-head .c-breadcrumb,
+body.text-ui-light.idn-paper-sepia #manga-reading-nav-head .c-breadcrumb {
+    border-bottom-color: #dac9ad !important;
+}
+body.idn-paper-sepia #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li,
+body.idn-paper-sepia #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li a {
+    color: #6b5643 !important;
+}
+body.idn-paper-sepia #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li.active {
+    color: #3b2f24 !important;
+}
+body.idn-paper-sepia #manga-reading-nav-head .action-icon ul.action_list_icon li a,
+body.idn-paper-sepia #manga-reading-nav-head .select-view select.single-chapter-select {
+    background: #f6efe2 !important;
+    border-color: #d2c0a3 !important;
+    color: #3b2f24 !important;
+}
+body.idn-paper-sepia #manga-reading-nav-head .select-pagination .nav-links a {
+    background: #4a3728 !important;
+    border-color: #4a3728 !important;
+    color: #f6efe2 !important;
+}
+
+/* Mode Kertas Putih Paksa (body.idn-paper-white) */
+body.idn-paper-white #manga-reading-nav-head,
+body.text-ui-light.idn-paper-white #manga-reading-nav-head {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+}
+body.idn-paper-white #manga-reading-nav-head .c-breadcrumb,
+body.text-ui-light.idn-paper-white #manga-reading-nav-head .c-breadcrumb {
+    border-bottom-color: #e2e8f0 !important;
+}
+body.idn-paper-white #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li,
+body.idn-paper-white #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li a {
+    color: #64748b !important;
+}
+body.idn-paper-white #manga-reading-nav-head .c-breadcrumb ol.breadcrumb li.active {
+    color: #0f172a !important;
+}
+body.idn-paper-white #manga-reading-nav-head .action-icon ul.action_list_icon li a,
+body.idn-paper-white #manga-reading-nav-head .select-view select.single-chapter-select {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+    
+}
+body.idn-paper-white #manga-reading-nav-head .select-pagination .nav-links a {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+/* Sembunyikan toolbar ikon gear melayang bawaan Madara */
+#text-chapter-toolbar,
+div#text-chapter-toolbar {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* ========================================================
+   FIX KONTRAS DAFTAR ISTILAH & INPUT KOREKSI (SEMUA MODE)
+   Terang, Gelap, Kertas Putih, Kertas Sepia & AMOLED
+   ======================================================== */
+
+/* 1. Default Mode Terang & Paksa Kertas Putih */
+.idn-glossary-item,
+body.idn-paper-white .idn-glossary-item,
+body.text-ui-light.idn-paper-white .idn-glossary-item {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+.idn-glossary-item .idn-glossary-pair,
+.idn-glossary-item .idn-glossary-pair del,
+.idn-glossary-item .idn-glossary-pair span,
+.idn-glossary-item .idn-glossary-pair strong,
+body.idn-paper-white .idn-glossary-item *,
+body.text-ui-light.idn-paper-white .idn-glossary-item * {
+    color: #0f172a !important;
+}
+
+.idn-glossary-item .idn-glossary-del,
+body.idn-paper-white .idn-glossary-item .idn-glossary-del,
+body.text-ui-light.idn-paper-white .idn-glossary-item .idn-glossary-del {
+    color: #dc2626 !important;
+}
+
+body.idn-paper-white .idn-glossary-form input,
+body.text-ui-light.idn-paper-white .idn-glossary-form input,
+body.idn-paper-white .idn-quick-search,
+body.text-ui-light.idn-paper-white .idn-quick-search {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+/* 2. Mode Kertas Sepia (termasuk jika Dark Mode tema sedang aktif) */
+body.idn-paper-sepia .idn-glossary-item,
+body.text-ui-light.idn-paper-sepia .idn-glossary-item,
+body.idn-paper-sepia .idn-quick-chap-item:not(.is-current),
+body.text-ui-light.idn-paper-sepia .idn-quick-chap-item:not(.is-current) {
+    background: #f6efe2 !important;
+    border-color: #d2c0a3 !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia .idn-glossary-item .idn-glossary-pair,
+body.idn-paper-sepia .idn-glossary-item .idn-glossary-pair del,
+body.idn-paper-sepia .idn-glossary-item .idn-glossary-pair span,
+body.idn-paper-sepia .idn-glossary-item .idn-glossary-pair strong,
+body.text-ui-light.idn-paper-sepia .idn-glossary-item .idn-glossary-pair,
+body.text-ui-light.idn-paper-sepia .idn-glossary-item .idn-glossary-pair del,
+body.text-ui-light.idn-paper-sepia .idn-glossary-item .idn-glossary-pair span,
+body.text-ui-light.idn-paper-sepia .idn-glossary-item .idn-glossary-pair strong {
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia .idn-glossary-item .idn-glossary-del,
+body.text-ui-light.idn-paper-sepia .idn-glossary-item .idn-glossary-del {
+    color: #b91c1c !important;
+}
+
+body.idn-paper-sepia .idn-glossary-form input,
+body.text-ui-light.idn-paper-sepia .idn-glossary-form input,
+body.idn-paper-sepia .idn-quick-search,
+body.text-ui-light.idn-paper-sepia .idn-quick-search {
+    background: #f6efe2 !important;
+    border-color: #d2c0a3 !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia .idn-glossary-form input::placeholder,
+body.text-ui-light.idn-paper-sepia .idn-glossary-form input::placeholder {
+    color: #8c7560 !important;
+}
+
+/* 3. Pastikan Mode Gelap & AMOLED tetap terang tajam */
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item .idn-glossary-pair,
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item .idn-glossary-pair del,
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item .idn-glossary-pair span,
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item .idn-glossary-pair strong,
+body.idn-paper-amoled .idn-glossary-item .idn-glossary-pair,
+body.idn-paper-amoled .idn-glossary-item .idn-glossary-pair del,
+body.idn-paper-amoled .idn-glossary-item .idn-glossary-pair span,
+body.idn-paper-amoled .idn-glossary-item .idn-glossary-pair strong {
+    color: #f4f4f5 !important;
+}
+/* ========================================================
+   SERAGAMKAN LATAR HALAMAN BACA AUTO DARK DENGAN #141926
+   ======================================================== */
+body.text-ui-light:has(.reading-content):not(.idn-paper-white):not(.idn-paper-sepia):not(.idn-paper-amoled),
+body.text-ui-light:has(.reading-content):not(.idn-paper-white):not(.idn-paper-sepia):not(.idn-paper-amoled) .site-content,
+body.text-ui-light:has(.reading-content):not(.idn-paper-white):not(.idn-paper-sepia):not(.idn-paper-amoled) .c-page-content,
+body.text-ui-light:has(.reading-content):not(.idn-paper-white):not(.idn-paper-sepia):not(.idn-paper-amoled) .content-area,
+body.text-ui-light:has(.reading-content):not(.idn-paper-white):not(.idn-paper-sepia):not(.idn-paper-amoled) .c-blog-post,
+body.text-ui-light:has(.reading-content):not(.idn-paper-white):not(.idn-paper-sepia):not(.idn-paper-amoled) .reading-content {
+    background-color: #141926 !important;
+}
+
+/* ========================================================
+   TOMBOL & PANEL CATATAN KETUK PARAGRAF (IDNOVELAND)
+   HP & PC | Terang, Gelap (#141926), Putih, Sepia, AMOLED
+   ======================================================== */
+
+/* Sorotan lembut pada paragraf yang sedang diketuk */
+.idn-scene-p {
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.idn-scene-p.is-p-selected {
+    background-color: rgba(99, 102, 241, 0.12) !important;
+    box-shadow: -4px 0 0 #6366f1;
+}
+
+/* Lencana catatan tersimpan di bawah paragraf */
+.idn-scene-note-badge {
+    display: block !important;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 6px !important;
+    padding: 4px 10px !important;
+    border-radius: 7px !important;
+    background: rgba(99, 102, 241, 0.12) !important;
+    border: 1px solid rgba(99, 102, 241, 0.28) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-indent: 0 !important;
+    cursor: pointer;
+}
+
+/* Tombol mengambang "ðŸ”– Tambah Catatan" saat paragraf diketuk */
+.idn-p-note-trigger {
+    position: fixed;
+    left: 50%;
+    bottom: 74px;
+    transform: translate(-50%, 16px);
+    z-index: 999997;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+    font-family: "Inter", sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    overflow: hidden;
+}
+
+.idn-p-note-trigger.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.idn-p-note-trigger__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px 0 16px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.idn-p-note-trigger__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 38px;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    opacity: 0.75;
+    cursor: pointer;
+}
+
+/* Panel Tulis Catatan Paragraf */
+.idn-note-modal {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 72px;
+    z-index: 999999;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.24);
+    color: #0f172a;
+    font-family: "Inter", sans-serif;
+    box-sizing: border-box;
+    display: none;
+}
+
+.idn-note-modal.is-open {
+    display: block;
+}
+
+.idn-note-modal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.idn-note-modal__head button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.idn-note-modal__quote {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+    text-indent: 0 !important;
+    padding: 8px 10px !important;
+    margin: 0 0 10px 0 !important;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 3px solid #6366f1;
+    opacity: 0.85;
+}
+
+.idn-note-modal textarea {
+    width: 100% !important;
+    padding: 10px 12px !important;
+    margin: 0 0 12px 0 !important;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    resize: vertical;
+    box-sizing: border-box !important;
+}
+
+.idn-note-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.idn-note-btn-primary,
+.idn-note-btn-danger {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.idn-note-btn-primary {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.idn-note-btn-danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+/* Adaptasi Mode Gelap (#141926) & AMOLED */
+body.text-ui-light .idn-p-note-trigger,
+body.idn-paper-amoled .idn-p-note-trigger {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.text-ui-light .idn-p-note-trigger__close,
+body.idn-paper-amoled .idn-p-note-trigger__close {
+    border-left-color: rgba(15, 23, 42, 0.14);
+}
+
+body.text-ui-light .idn-note-modal,
+body.idn-paper-amoled .idn-note-modal {
+    background: #141926;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+body.idn-paper-amoled .idn-note-modal {
+    background: #111114;
+}
+
+body.text-ui-light .idn-note-modal__head button,
+body.idn-paper-amoled .idn-note-modal__head button {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+body.text-ui-light .idn-note-modal__quote,
+body.idn-paper-amoled .idn-note-modal__quote {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.text-ui-light .idn-note-modal textarea,
+body.idn-paper-amoled .idn-note-modal textarea {
+    background: #0f172a !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f8fafc !important;
+}
+
+body.text-ui-light .idn-note-btn-primary,
+body.idn-paper-amoled .idn-note-btn-primary {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+/* Adaptasi Kertas Sepia */
+body.idn-paper-sepia .idn-p-note-trigger,
+body.text-ui-light.idn-paper-sepia .idn-p-note-trigger {
+    background: #4a3728;
+    color: #f6efe2;
+}
+
+body.idn-paper-sepia .idn-note-modal,
+body.text-ui-light.idn-paper-sepia .idn-note-modal {
+    background: #efe5d3;
+    border-color: #dac9ad;
+    color: #3b2f24;
+}
+
+body.idn-paper-sepia .idn-note-modal__quote,
+body.text-ui-light.idn-paper-sepia .idn-note-modal__quote,
+body.idn-paper-sepia .idn-note-modal textarea,
+body.text-ui-light.idn-paper-sepia .idn-note-modal textarea {
+    background: #f6efe2 !important;
+    border-color: #d2c0a3 !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia .idn-note-btn-primary,
+body.text-ui-light.idn-paper-sepia .idn-note-btn-primary {
+    background: #4a3728;
+    color: #f6efe2;
+}
+
+@media (min-width: 992px) {
+    .idn-p-note-trigger,
+    .idn-note-modal {
+        bottom: 88px;
+    }
+}
+
+/* ========================================================
+   FIX LATAR KOTAK ITEM GLOSARIUM DI MODE AUTO DARK
+   ======================================================== */
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #f4f4f5 !important;
+}
+
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item .idn-glossary-pair,
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item .idn-glossary-pair del,
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item .idn-glossary-pair span,
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item .idn-glossary-pair strong {
+    color: #f4f4f5 !important;
+}
+
+body.text-ui-light:not(.idn-paper-white):not(.idn-paper-sepia) .idn-glossary-item .idn-glossary-del {
+    color: #f87171 !important;
+}
+
+/* ========================================================
+   FIX RESPONSIF HALAMAN BACA (HP, TABLET & WINDOWS/PC)
+   Mulus di semua ukuran layar tanpa tombol kosong atau bertumpuk
+   ======================================================== */
+
+/* 1. Kolom baca 1 lajur penuh di semua ukuran layar (hilangkan sidebar kanan di PC) */
+body:has(.reading-content) .c-page-content .main-col,
+body:has(.reading-content) .content-area .main-col {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+body:has(.reading-content) .c-page-content .sidebar-col,
+body:has(.reading-content) .content-area .sidebar-col,
+body:has(.reading-content) #main-sidebar {
+    display: none !important;
+}
+
+/* 2. Perbaiki tombol Prev & Next agar selalu terbaca jelas di HP maupun PC */
+.wp-manga-nav .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+.wp-manga-nav .nav-links .nav-previous,
+.wp-manga-nav .nav-links .nav-next {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+.wp-manga-nav .nav-links a,
+.wp-manga-nav .nav-links a span {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    text-indent: 0 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+}
+.wp-manga-nav .nav-links a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 74px !important;
+    height: 38px !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+}
+
+/* Sembunyikan hanya ikon font bawaan Madara yang bertumpuk, ganti dengan panah rapi */
+.wp-manga-nav .nav-links a i,
+.wp-manga-nav .nav-links a::before,
+.wp-manga-nav .nav-links a::after {
+    display: none !important;
+    content: none !important;
+}
+.wp-manga-nav .nav-links .nav-previous a::before,
+.wp-manga-nav .nav-links a.prev_page::before {
+    display: inline-block !important;
+    content: "â€¹" !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+.wp-manga-nav .nav-links .nav-next a::after,
+.wp-manga-nav .nav-links a.next_page::after {
+    display: inline-block !important;
+    content: "â€º" !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+/* 3. Ruang aman bawah agar teks cerita & footer tidak ketutup Bottom Bar */
+body:has(.reading-content) .c-blog-post {
+    padding-bottom: 92px !important;
+}
+
+/* 4. Kartu NOVEL DISCUSSION & Form Komentar responsif (Mode Terang & Gelap) */
+body:has(.reading-content) #manga-discussion,
+body:has(.reading-content) .comments-area {
+    width: 100% !important;
+    max-width: 708px !important;
+    margin: 28px auto 0 auto !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+}
+body:has(.reading-content) #respond .logged-in-as,
+body:has(.reading-content) #respond .logged-in-as a,
+body:has(.reading-content) #respond .comment-notes {
+    color: #475569 !important;
+    font-size: 13px !important;
+}
+body:has(.reading-content) #respond .logged-in-as a:hover {
+    color: #0f172a !important;
+    text-decoration: underline !important;
+}
+body:has(.reading-content) #commentform textarea,
+body:has(.reading-content) #commentform input[type="text"],
+body:has(.reading-content) #commentform input[type="email"] {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    color: #0f172a !important;
+    padding: 12px 14px !important;
+}
+body:has(.reading-content) #commentform input[type="submit"],
+body:has(.reading-content) #commentform .submit {
+    background: #0f172a !important;
+    border: 1px solid #0f172a !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 10px 20px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+}
+
+/* Mode Gelap (body.text-ui-light) untuk Komentar */
+body.text-ui-light:has(.reading-content) #manga-discussion,
+body.text-ui-light:has(.reading-content) .comments-area {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.text-ui-light:has(.reading-content) #respond .logged-in-as,
+body.text-ui-light:has(.reading-content) #respond .logged-in-as a,
+body.text-ui-light:has(.reading-content) #respond .comment-notes {
+    color: #94a3b8 !important;
+}
+body.text-ui-light:has(.reading-content) #commentform textarea,
+body.text-ui-light:has(.reading-content) #commentform input[type="text"],
+body.text-ui-light:has(.reading-content) #commentform input[type="email"] {
+    background: #0f172a !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f8fafc !important;
+}
+body.text-ui-light:has(.reading-content) #commentform input[type="submit"],
+body.text-ui-light:has(.reading-content) #commentform .submit {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+/* 5. Transisi mulus Bottom Bar saat berpindah ukuran layar (HP <-> Tablet <-> PC) */
+.idn-bottom-bar {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) translateY(0) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+.idn-bottom-bar.is-hidden {
+    transform: translateX(-50%) translateY(125%) !important;
+}
+
+@media (min-width: 768px) {
+    .idn-bottom-bar {
+        width: 540px !important;
+        max-width: calc(100vw - 32px) !important;
+        bottom: 16px !important;
+        border-radius: 16px !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+    }
+    .idn-bottom-bar.is-hidden {
+        transform: translateX(-50%) translateY(140%) !important;
+    }
+    body.text-ui-light .idn-bottom-bar {
+        border-color: rgba(255, 255, 255, 0.14) !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+    }
+}
+
+/* Perkuat spesifisitas panah â€¹ Prev dan Next â€º agar sejajar dan identik di HP & PC */
+body .wp-manga-nav .select-pagination .nav-links .nav-previous a::before,
+body .wp-manga-nav .nav-links .nav-previous a.prev_page::before {
+    display: inline-block !important;
+    content: "â€¹" !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    margin-right: 4px !important;
+    position: static !important;
+    transform: none !important;
+}
+
+body .wp-manga-nav .select-pagination .nav-links .nav-next a::after,
+body .wp-manga-nav .nav-links .nav-next a.next_page::after {
+    display: inline-block !important;
+    content: "â€º" !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    margin-left: 4px !important;
+    position: static !important;
+    transform: none !important;
+}
+
+/* Posisikan judul chapter (#chapter-heading) di tengah & sejajar dengan kolom baca */
+#chapter-heading,
+body:has(.reading-content) .c-blog-post .entry-header .entry-title,
+body:has(.reading-content) .entry-header_wrap h1#chapter-heading {
+    max-width: 708px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    line-height: 1.35 !important;
+}
+
+/* ========================================================
+   IDNOVELAND FITUR LAPOR KESALAHAN CHAPTER (HP & PC)
+   Mendukung 5 Mode Warna: Terang, Gelap, Putih, Sepia, AMOLED
+   ======================================================== */
+
+/* Tombol Lapor di bilah ketuk paragraf (.idn-p-note-trigger) */
+.idn-p-note-trigger__report {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+}
+.idn-p-note-trigger__report:hover {
+    background: #b91c1c !important;
+}
+
+/* Tombol mengambang saat teks diblok/disorot */
+.idn-cr-sel-btn {
+    position: fixed;
+    z-index: 99990;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #111827;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px) scale(0.96);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.idn-cr-sel-btn.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+/* Kartu ajakan lapor di akhir chapter */
+.idn-cr-footer-card {
+    margin: 28px auto 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(148, 163, 184, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.idn-cr-footer-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1 1 220px;
+}
+.idn-cr-footer-card__text strong {
+    font-size: 13.5px;
+    line-height: 1.35;
+}
+.idn-cr-footer-card__text span {
+    font-size: 12px;
+    opacity: 0.78;
+    line-height: 1.4;
+}
+.idn-cr-footer-card__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+.idn-cr-footer-card__btn:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Mode Bidik Paragraf */
+body.idn-cr-picking-mode .reading-content p[data-idn-p-num] {
+    cursor: crosshair !important;
+    border-radius: 6px;
+    transition: background 0.15s ease, outline-color 0.15s ease;
+}
+body.idn-cr-picking-mode .reading-content p[data-idn-p-num]:hover {
+    background: rgba(239, 68, 68, 0.12) !important;
+    outline: 1.5px dashed #ef4444;
+    outline-offset: 4px;
+}
+.idn-cr-pick-banner {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translate(-50%, -120%);
+    z-index: 99996;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    transition: transform 0.2s ease;
+    max-width: calc(100vw - 24px);
+}
+.idn-cr-pick-banner.is-visible {
+    transform: translate(-50%, 0);
+}
+.idn-cr-pick-banner button {
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Modal Laporan */
+.idn-cr-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99995;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+.idn-cr-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.idn-cr-modal {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    padding: 18px 18px 16px;
+    transform: translateY(14px) scale(0.98);
+    transition: transform 0.2s ease;
+}
+.idn-cr-overlay.is-open .idn-cr-modal {
+    transform: translateY(0) scale(1);
+}
+.idn-cr-modal__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.idn-cr-modal__head h3 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: inherit;
+}
+.idn-cr-modal__head small {
+    display: block;
+    font-size: 12px;
+    opacity: 0.72;
+    margin-top: 2px;
+}
+.idn-cr-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(148, 163, 184, 0.16);
+    color: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Kotak Petunjuk Lokasi & Cuplikan */
+.idn-cr-loc-box {
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(148, 163, 184, 0.08);
+    padding: 10px 12px;
+    margin-bottom: 14px;
+}
+.idn-cr-loc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+}
+.idn-cr-loc-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2563eb;
+}
+.idn-cr-loc-btns {
+    display: flex;
+    gap: 6px;
+}
+.idn-cr-mini-btn {
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: transparent;
+    color: inherit;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.idn-cr-preview {
+    font-size: 12.5px;
+    line-height: 1.5;
+    opacity: 0.86;
+    border-left: 3px solid #f59e0b;
+    padding-left: 9px;
+}
+.idn-cr-preview-hl {
+    background: #fde047;
+    color: #111827;
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+/* Field & Chip Kategori */
+.idn-cr-field {
+    margin-bottom: 12px;
+}
+.idn-cr-field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.idn-cr-opt {
+    font-weight: 400;
+    opacity: 0.65;
+}
+.idn-cr-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.idn-cr-chip {
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: transparent;
+    color: inherit;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.idn-cr-chip.is-active {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+    font-weight: 600;
+}
+.idn-cr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.idn-cr-form input[type="text"],
+.idn-cr-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.42);
+    background: rgba(148, 163, 184, 0.06);
+    color: inherit;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+}
+.idn-cr-form input[type="text"]:focus,
+.idn-cr-form textarea:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+}
+
+/* Tombol Aksi Modal */
+.idn-cr-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+}
+.idn-cr-btn-cancel {
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.38);
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.idn-cr-btn-submit {
+    padding: 9px 18px;
+    border-radius: 9px;
+    border: none;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.idn-cr-btn-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Toast Umpan Balik */
+.idn-cr-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translate(-50%, 16px);
+    z-index: 99998;
+    background: #111827;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    max-width: calc(100vw - 28px);
+    text-align: center;
+}
+.idn-cr-toast.is-error {
+    background: #b91c1c;
+}
+.idn-cr-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Sorotan Paragraf saat Admin Membuka Link Laporan (?idn_goto_p=...) */
+.idn-cr-admin-focus {
+    background: rgba(250, 204, 21, 0.16) !important;
+    outline: 2px solid #f59e0b !important;
+    outline-offset: 6px;
+    border-radius: 6px;
+    animation: idnCrPulse 1.6s ease 2;
+}
+.idn-cr-focus-mark {
+    background: #fde047;
+    color: #111827;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 700;
+}
+@keyframes idnCrPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+    50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+}
+.idn-cr-jump-banner {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99994;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: #b45309;
+    color: #ffffff;
+    font-size: 12.5px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    max-width: calc(100vw - 24px);
+}
+.idn-cr-jump-banner button {
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Adaptasi Tema Gelap, Sepia, dan AMOLED */
+body.text-ui-light .idn-cr-modal {
+    background: #1b1f27;
+    color: #f1f5f9;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+body.idn-paper-amoled .idn-cr-modal {
+    background: #0d0d0f;
+    color: #f1f5f9;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+body.idn-paper-sepia .idn-cr-modal {
+    background: #f6eedc;
+    color: #3b2f1e;
+    border-color: rgba(92, 70, 40, 0.22);
+}
+body.text-ui-light .idn-cr-loc-tag,
+body.idn-paper-amoled .idn-cr-loc-tag {
+    color: #60a5fa;
+}
+body.text-ui-light .idn-cr-footer-card__btn,
+body.idn-paper-amoled .idn-cr-footer-card__btn {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.4);
+}
+
+/* Responsif Layar HP */
+@media (max-width: 600px) {
+    .idn-cr-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+    .idn-cr-modal {
+        border-radius: 18px 18px 0 0;
+        max-height: 88vh;
+        padding: 16px 15px 18px;
+    }
+    .idn-cr-grid {
+        grid-template-columns: 1fr;
+    }
+    .idn-cr-footer-card__btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+/* ========================================================
+   FIX TOTAL PENGATURAN BACA: TIPOGRAFI, KERTAS & TOMBOL PANEL
+   HP & PC | Auto (Terang/Gelap), Putih, Sepia, AMOLED
+   ======================================================== */
+
+/* 1. Pastikan Ukuran Teks, Jarak Baris & Gaya Huruf langsung menimpa seluruh isi paragraf */
+body.idn-reader-ready .reading-content .text-left,
+body.idn-reader-ready .reading-content .text-left p,
+body.idn-reader-ready .reading-content .text-left blockquote p,
+body.idn-reader-ready .reading-content .text-left p span:not(.idn-scene-note-badge):not(.idn-scene-pin),
+body.idn-reader-ready .reading-content .text-left p em,
+body.idn-reader-ready .reading-content .text-left p i,
+body.idn-reader-ready .reading-content .text-left p strong,
+body.idn-reader-ready .reading-content .text-left p b,
+body.idn-reader-ready .reading-content > p {
+    font-size: var(--idn-reader-fs, 18px) !important;
+    line-height: var(--idn-reader-lh, 1.65) !important;
+    font-family: var(--idn-reader-ff, "Google Sans Flex", "Google Sans", "Inter", sans-serif) !important;
+}
+
+/* Jaga agar lencana catatan pribadi & info waktu baca tidak ikut membesar */
+body.idn-reader-ready .idn-scene-note-badge {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+    font-family: "Inter", sans-serif !important;
+}
+
+/* 2. Paksa Warna Kertas Putih, Sepia & AMOLED mengalahkan latar .wrap/.site-content dari style.css */
+html[data-idn-paper="white"],
+html[data-idn-paper="white"] body,
+body.idn-paper-white,
+body.text-ui-light.idn-paper-white,
+body.idn-paper-white .wrap,
+body.text-ui-light.idn-paper-white .wrap,
+body.idn-paper-white .body-wrap,
+body.text-ui-light.idn-paper-white .body-wrap,
+body.idn-paper-white .site-content,
+body.text-ui-light.idn-paper-white .site-content,
+body.idn-paper-white .c-page-content,
+body.text-ui-light.idn-paper-white .c-page-content,
+body.idn-paper-white .content-area,
+body.text-ui-light.idn-paper-white .content-area,
+body.idn-paper-white .c-blog-post,
+body.text-ui-light.idn-paper-white .c-blog-post,
+body.idn-paper-white .reading-content,
+body.text-ui-light.idn-paper-white .reading-content {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+}
+
+body.text-ui-light.idn-paper-white .reading-content .text-left,
+body.text-ui-light.idn-paper-white .reading-content p {
+    color: #1e293b !important;
+}
+
+html[data-idn-paper="sepia"],
+html[data-idn-paper="sepia"] body,
+body.idn-paper-sepia,
+body.text-ui-light.idn-paper-sepia,
+body.idn-paper-sepia .wrap,
+body.text-ui-light.idn-paper-sepia .wrap,
+body.idn-paper-sepia .body-wrap,
+body.text-ui-light.idn-paper-sepia .body-wrap,
+body.idn-paper-sepia .site-content,
+body.text-ui-light.idn-paper-sepia .site-content,
+body.idn-paper-sepia .c-page-content,
+body.text-ui-light.idn-paper-sepia .c-page-content,
+body.idn-paper-sepia .content-area,
+body.text-ui-light.idn-paper-sepia .content-area,
+body.idn-paper-sepia .c-blog-post,
+body.text-ui-light.idn-paper-sepia .c-blog-post,
+body.idn-paper-sepia .reading-content,
+body.text-ui-light.idn-paper-sepia .reading-content {
+    background-color: #f6efe2 !important;
+    color: #3b2f24 !important;
+}
+
+body.text-ui-light.idn-paper-sepia .reading-content .text-left,
+body.text-ui-light.idn-paper-sepia .reading-content p {
+    color: #3b2f24 !important;
+}
+
+html[data-idn-paper="amoled"],
+html[data-idn-paper="amoled"] body,
+body.idn-paper-amoled,
+body.text-ui-light.idn-paper-amoled,
+body.idn-paper-amoled .wrap,
+body.text-ui-light.idn-paper-amoled .wrap,
+body.idn-paper-amoled .body-wrap,
+body.text-ui-light.idn-paper-amoled .body-wrap,
+body.idn-paper-amoled .site-content,
+body.text-ui-light.idn-paper-amoled .site-content,
+body.idn-paper-amoled .c-page-content,
+body.text-ui-light.idn-paper-amoled .c-page-content,
+body.idn-paper-amoled .content-area,
+body.text-ui-light.idn-paper-amoled .content-area,
+body.idn-paper-amoled .c-blog-post,
+body.text-ui-light.idn-paper-amoled .c-blog-post,
+body.idn-paper-amoled .reading-content,
+body.text-ui-light.idn-paper-amoled .reading-content {
+    background-color: #050505 !important;
+    color: #d4d4d8 !important;
+}
+
+body.idn-paper-amoled .reading-content .text-left,
+body.idn-paper-amoled .reading-content p,
+body.text-ui-light.idn-paper-amoled .reading-content .text-left,
+body.text-ui-light.idn-paper-amoled .reading-content p {
+    color: #d4d4d8 !important;
+}
+
+/* 3. Perbaiki Kontras Tombol Aktif, Non-Aktif & Tombol Tutup (✕) di Panel Pengaturan Baca */
+.idn-panel-controls button:disabled {
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+}
+
+/* A. Saat Kertas Putih aktif (termasuk ketika Mode Gelap situs aktif) */
+body.idn-paper-white .idn-bottom-sheet,
+body.text-ui-light.idn-paper-white .idn-bottom-sheet {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.idn-paper-white .idn-sheet-head,
+body.text-ui-light.idn-paper-white .idn-sheet-head {
+    border-bottom-color: #e2e8f0 !important;
+}
+
+body.idn-paper-white .idn-sheet-reset,
+body.text-ui-light.idn-paper-white .idn-sheet-reset {
+    color: #475569 !important;
+}
+
+body.idn-paper-white .idn-sheet-close,
+body.text-ui-light.idn-paper-white .idn-sheet-close {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+}
+
+body.idn-paper-white .idn-panel-controls button,
+body.text-ui-light.idn-paper-white .idn-panel-controls button,
+body.idn-paper-white .idn-panel-papers button,
+body.text-ui-light.idn-paper-white .idn-panel-papers button {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+body.idn-paper-white .idn-panel-controls button.is-active,
+body.text-ui-light.idn-paper-white .idn-panel-controls button.is-active,
+body.idn-paper-white .idn-panel-papers button.is-active,
+body.text-ui-light.idn-paper-white .idn-panel-papers button.is-active {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+/* B. Saat Kertas Sepia aktif (termasuk ketika Mode Gelap situs aktif) */
+body.idn-paper-sepia .idn-bottom-sheet,
+body.text-ui-light.idn-paper-sepia .idn-bottom-sheet {
+    background: #efe5d3 !important;
+    border-color: #dac9ad !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia .idn-sheet-head,
+body.text-ui-light.idn-paper-sepia .idn-sheet-head {
+    border-bottom-color: #dac9ad !important;
+}
+
+body.idn-paper-sepia .idn-sheet-reset,
+body.text-ui-light.idn-paper-sepia .idn-sheet-reset {
+    color: #6b5642 !important;
+}
+
+body.idn-paper-sepia .idn-sheet-close,
+body.text-ui-light.idn-paper-sepia .idn-sheet-close {
+    background: #e3d5be !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia .idn-panel-controls button,
+body.text-ui-light.idn-paper-sepia .idn-panel-controls button,
+body.idn-paper-sepia .idn-panel-papers button,
+body.text-ui-light.idn-paper-sepia .idn-panel-papers button {
+    background: #f6efe2 !important;
+    border: 1px solid #d2c0a3 !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia .idn-panel-controls button.is-active,
+body.text-ui-light.idn-paper-sepia .idn-panel-controls button.is-active,
+body.idn-paper-sepia .idn-panel-papers button.is-active,
+body.text-ui-light.idn-paper-sepia .idn-panel-papers button.is-active {
+    background: #4a3728 !important;
+    border-color: #4a3728 !important;
+    color: #f6efe2 !important;
+}
+
+/* C. Saat Kertas Gelap (AMOLED) aktif */
+body.idn-paper-amoled .idn-panel-controls button,
+body.text-ui-light.idn-paper-amoled .idn-panel-controls button,
+body.idn-paper-amoled .idn-panel-papers button,
+body.text-ui-light.idn-paper-amoled .idn-panel-papers button {
+    background: #1c1c21 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #e4e4e7 !important;
+}
+
+body.idn-paper-amoled .idn-panel-controls button.is-active,
+body.text-ui-light.idn-paper-amoled .idn-panel-controls button.is-active,
+body.idn-paper-amoled .idn-panel-papers button.is-active,
+body.text-ui-light.idn-paper-amoled .idn-panel-papers button.is-active {
+    background: #f4f4f5 !important;
+    border-color: #f4f4f5 !important;
+    color: #050505 !important;
+}
+
+/* D. Pastikan swatch preview warna kertas tetap mudah dikenali saat belum dipilih */
+body .idn-panel-papers button.swatch-white:not(.is-active) {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+body .idn-panel-papers button.swatch-sepia:not(.is-active) {
+    background: #f6efe2 !important;
+    color: #3b2f24 !important;
+    border-color: #d2c0a3 !important;
+}
+
+body .idn-panel-papers button.swatch-amoled:not(.is-active) {
+    background: #09090b !important;
+    color: #f4f4f5 !important;
+    border-color: #3f3f46 !important;
+}
+/* ========================================================
+   FIX MOJIBAKE PANAH (â€¹ / â€º) & SINKRONISASI APP HEADER PER KERTAS BACA
+   Kebal CSS Combine/Minify LiteSpeed | HP & PC (5 Mode)
+   ======================================================== */
+
+/* 1. Ganti panah breadcrumb & Prev/Next ke CSS Unicode Escape murni ASCII */
+#manga-reading-nav-head .c-breadcrumb ol.breadcrumb li + li::before {
+    content: "\203A" !important;
+}
+
+.wp-manga-nav .nav-links .nav-previous a::before,
+.wp-manga-nav .nav-links a.prev_page::before,
+body .wp-manga-nav .select-pagination .nav-links .nav-previous a::before,
+body .wp-manga-nav .nav-links .nav-previous a.prev_page::before {
+    content: "\2039" !important;
+}
+
+.wp-manga-nav .nav-links .nav-next a::after,
+.wp-manga-nav .nav-links a.next_page::after,
+body .wp-manga-nav .select-pagination .nav-links .nav-next a::after,
+body .wp-manga-nav .nav-links .nav-next a.next_page::after {
+    content: "\203A" !important;
+}
+
+/* 2. Selaraskan #idn-app-header dengan Kertas Gelap (AMOLED) */
+body.idn-paper-amoled .idn-app-header,
+body.text-ui-light.idn-paper-amoled .idn-app-header {
+    background: rgba(12, 12, 14, 0.94) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none !important;
+}
+
+body.idn-paper-amoled .idn-app-brand,
+body.text-ui-light.idn-paper-amoled .idn-app-brand {
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled .idn-app-brand__mark,
+body.text-ui-light.idn-paper-amoled .idn-app-brand__mark {
+    background: #f4f4f5 !important;
+    color: #050505 !important;
+}
+
+body.idn-paper-amoled .idn-app-nav__link,
+body.text-ui-light.idn-paper-amoled .idn-app-nav__link {
+    color: #a1a1aa !important;
+}
+
+body.idn-paper-amoled .idn-app-nav__link:hover,
+body.idn-paper-amoled .idn-app-nav__link.is-active {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+
+body.idn-paper-amoled .idn-search-trigger,
+body.text-ui-light.idn-paper-amoled .idn-search-trigger {
+    background: #18181b !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #a1a1aa !important;
+}
+
+body.idn-paper-amoled .idn-icon-btn,
+body.text-ui-light.idn-paper-amoled .idn-icon-btn,
+body.idn-paper-amoled .idn-user-chip,
+body.text-ui-light.idn-paper-amoled .idn-user-chip {
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled .idn-login-pill,
+body.text-ui-light.idn-paper-amoled .idn-login-pill {
+    background: #f4f4f5 !important;
+    color: #050505 !important;
+}
+
+/* 3. Selaraskan #idn-app-header dengan Kertas Sepia */
+body.idn-paper-sepia .idn-app-header,
+body.text-ui-light.idn-paper-sepia .idn-app-header {
+    background: rgba(239, 229, 211, 0.95) !important;
+    border-bottom-color: #dac9ad !important;
+    box-shadow: none !important;
+}
+
+body.idn-paper-sepia .idn-app-brand,
+body.text-ui-light.idn-paper-sepia .idn-app-brand,
+body.idn-paper-sepia .idn-icon-btn,
+body.text-ui-light.idn-paper-sepia .idn-icon-btn,
+body.idn-paper-sepia .idn-user-chip,
+body.text-ui-light.idn-paper-sepia .idn-user-chip {
+    color: #3b2f24 !important;
+    border-color: #d2c0a3 !important;
+}
+
+body.idn-paper-sepia .idn-app-brand__mark,
+body.text-ui-light.idn-paper-sepia .idn-app-brand__mark,
+body.idn-paper-sepia .idn-login-pill,
+body.text-ui-light.idn-paper-sepia .idn-login-pill {
+    background: #4a3728 !important;
+    color: #f6efe2 !important;
+}
+
+body.idn-paper-sepia .idn-app-nav__link,
+body.text-ui-light.idn-paper-sepia .idn-app-nav__link {
+    color: #5c4938 !important;
+}
+
+body.idn-paper-sepia .idn-search-trigger,
+body.text-ui-light.idn-paper-sepia .idn-search-trigger {
+    background: #f6efe2 !important;
+    border-color: #d2c0a3 !important;
+    color: #5c4938 !important;
+}
+
+/* 4. Selaraskan #idn-app-header dengan Kertas Putih Paksa (termasuk saat Mode Gelap situs aktif) */
+body.idn-paper-white .idn-app-header,
+body.text-ui-light.idn-paper-white .idn-app-header {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-bottom-color: #e2e8f0 !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-app-brand,
+body.text-ui-light.idn-paper-white .idn-icon-btn,
+body.text-ui-light.idn-paper-white .idn-user-chip {
+    color: #0f172a !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-app-brand__mark,
+body.text-ui-light.idn-paper-white .idn-login-pill {
+    background: #0f172a !important;
+    color: #ffffff !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-search-trigger {
+    background: #f1f5f9 !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #64748b !important;
+}
+
+/* ==========================================================================
+   KONTROL PERATAAN TEKS (KIRI / JUSTIFY) & INDENTASI PARAGRAF (MENJOROK / LURUS)
+   HP & PC | Kompatibel 5 Mode Warna (Terang, Gelap, Putih, Sepia, AMOLED)
+   ========================================================================== */
+
+/* Jaga agar panel tetap nyaman digulir pada layar HP berukuran pendek */
+#idn-reader-panel.idn-bottom-sheet {
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Baris 2 kolom sejajar: Perataan Teks & Awal Paragraf */
+.idn-panel-row--split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.idn-panel-col {
+    min-width: 0;
+}
+
+.idn-panel-controls--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.idn-panel-controls--two button {
+    padding: 0 4px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* Terapkan Perataan Teks khusus paragraf isi cerita */
+body.idn-align-left .reading-content .text-left p,
+body.idn-align-left .reading-content > p {
+    text-align: left !important;
+}
+
+body.idn-align-justify .reading-content .text-left p,
+body.idn-align-justify .reading-content > p {
+    text-align: justify !important;
+}
+
+/* Terapkan Indentasi Awal Paragraf */
+body.idn-indent-on .reading-content .text-left p,
+body.idn-indent-on .reading-content > p {
+    text-indent: 2em !important;
+}
+
+body.idn-indent-on .reading-content .text-left p:first-of-type,
+body.idn-indent-on .reading-content > p:first-of-type {
+    text-indent: 0 !important;
+}
+
+body.idn-indent-off .reading-content .text-left p,
+body.idn-indent-off .reading-content > p {
+    text-indent: 0 !important;
+}
+
+/* ==========================================================================
+   FIX ADAPTASI WARNA TOMBOL "WARNA KERTAS" (5 MODE + TITIK PRATINJAU WARNA)
+   HP & PC | Auto (Terang/Gelap), Putih, Sepia, AMOLED
+   ========================================================================== */
+
+/* 1. Tata letak seragam dengan titik pratinjau warna di kiri label */
+#idn-reader-panel .idn-panel-papers button[data-idn-paper] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 0 4px !important;
+    white-space: nowrap !important;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+
+#idn-reader-panel .idn-panel-papers button[data-idn-paper]::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 9px !important;
+    height: 9px !important;
+    border-radius: 50% !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+#idn-reader-panel .idn-panel-papers button[data-idn-paper="auto"]::before {
+    background: linear-gradient(135deg, #ffffff 50%, #1e293b 50%) !important;
+    border: 1px solid #94a3b8 !important;
+}
+
+#idn-reader-panel .idn-panel-papers button[data-idn-paper="white"]::before {
+    background: #ffffff !important;
+    border: 1px solid #94a3b8 !important;
+}
+
+#idn-reader-panel .idn-panel-papers button[data-idn-paper="sepia"]::before {
+    background: #ebd8b7 !important;
+    border: 1px solid #a68a64 !important;
+}
+
+#idn-reader-panel .idn-panel-papers button[data-idn-paper="amoled"]::before {
+    background: #09090b !important;
+    border: 1px solid #71717a !important;
+}
+
+@media (max-width: 380px) {
+    #idn-reader-panel .idn-panel-papers button[data-idn-paper] {
+        font-size: 11px !important;
+        gap: 4px !important;
+    }
+    #idn-reader-panel .idn-panel-papers button[data-idn-paper]::before {
+        width: 8px !important;
+        height: 8px !important;
+    }
+}
+
+/* 2. Mode Auto Terang (Default) */
+#idn-reader-panel .idn-panel-papers button[data-idn-paper]:not(.is-active) {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+#idn-reader-panel .idn-panel-papers button[data-idn-paper].is-active {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+/* 3. Mode Auto Gelap (body.text-ui-light) */
+body.text-ui-light #idn-reader-panel .idn-panel-papers button[data-idn-paper]:not(.is-active) {
+    background: #0f172a !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #e2e8f0 !important;
+}
+
+body.text-ui-light #idn-reader-panel .idn-panel-papers button[data-idn-paper].is-active {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+/* 4. Mode Kertas Putih (baik saat Tema Terang maupun Tema Gelap) */
+body.idn-paper-white #idn-reader-panel .idn-panel-papers button[data-idn-paper]:not(.is-active),
+body.text-ui-light.idn-paper-white #idn-reader-panel .idn-panel-papers button[data-idn-paper]:not(.is-active) {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+body.idn-paper-white #idn-reader-panel .idn-panel-papers button[data-idn-paper].is-active,
+body.text-ui-light.idn-paper-white #idn-reader-panel .idn-panel-papers button[data-idn-paper].is-active {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+/* 5. Mode Kertas Sepia (baik saat Tema Terang maupun Tema Gelap) */
+body.idn-paper-sepia #idn-reader-panel .idn-panel-papers button[data-idn-paper]:not(.is-active),
+body.text-ui-light.idn-paper-sepia #idn-reader-panel .idn-panel-papers button[data-idn-paper]:not(.is-active) {
+    background: #f6efe2 !important;
+    border: 1px solid #d2c0a3 !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia #idn-reader-panel .idn-panel-papers button[data-idn-paper].is-active,
+body.text-ui-light.idn-paper-sepia #idn-reader-panel .idn-panel-papers button[data-idn-paper].is-active {
+    background: #4a3728 !important;
+    border-color: #4a3728 !important;
+    color: #f6efe2 !important;
+}
+
+/* 6. Mode Kertas Gelap / AMOLED (baik saat Tema Terang maupun Tema Gelap) */
+body.idn-paper-amoled #idn-reader-panel .idn-panel-papers button[data-idn-paper]:not(.is-active),
+body.text-ui-light.idn-paper-amoled #idn-reader-panel .idn-panel-papers button[data-idn-paper]:not(.is-active) {
+    background: #1c1c21 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #e4e4e7 !important;
+}
+
+body.idn-paper-amoled #idn-reader-panel .idn-panel-papers button[data-idn-paper].is-active,
+body.text-ui-light.idn-paper-amoled #idn-reader-panel .idn-panel-papers button[data-idn-paper].is-active {
+    background: #f4f4f5 !important;
+    border-color: #f4f4f5 !important;
+    color: #050505 !important;
+}
+
+/* ==========================================================================
+   POLESAN TOTAL UI KETUK PARAGRAF: TAMBAH CATATAN & LAPOR KESALAHAN
+   HP & PC | Kompatibel 5 Mode Warna (Auto Terang/Gelap, Putih, Sepia, AMOLED)
+   ========================================================================== */
+
+/* 1. SOROTAN PARAGRAF TERPILIH (LEGA, LEMBUT & TANPA MENGGESER BARIS TEKS) */
+.reading-content p.idn-scene-p {
+    border-radius: 10px !important;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.reading-content p.idn-scene-p.is-p-selected {
+    margin: -6px -12px calc(1.25em - 6px) -12px !important;
+    padding: 6px 12px 6px 14px !important;
+    background-color: rgba(37, 99, 235, 0.08) !important;
+    box-shadow: inset 3px 0 0 #2563eb !important;
+}
+
+.reading-content p.idn-scene-p.has-scene-bookmark:not(.is-p-selected) {
+    border-left: none !important;
+    margin: -4px -10px calc(1.25em - 4px) -10px !important;
+    padding: 4px 10px 4px 13px !important;
+    box-shadow: inset 3px 0 0 rgba(37, 99, 235, 0.45) !important;
+}
+
+/* Lencana catatan tersimpan di bawah paragraf */
+.idn-scene-note-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin-top: 8px !important;
+    padding: 5px 11px !important;
+    border-radius: 999px !important;
+    background: rgba(37, 99, 235, 0.09) !important;
+    border: 1px solid rgba(37, 99, 235, 0.22) !important;
+    color: #1d4ed8 !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    text-indent: 0 !important;
+}
+
+/* 2. BILAH AKSI MENGAMBANG (.idn-p-note-trigger) — FROSTED GLASS DOCK */
+.idn-p-note-trigger {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 72px !important;
+    transform: translate(-50%, 14px) scale(0.96) !important;
+    z-index: 999997 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 5px !important;
+    max-width: calc(100vw - 20px) !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    color: #0f172a !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    overflow: visible !important;
+    transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.idn-p-note-trigger.is-visible {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translate(-50%, 0) scale(1) !important;
+}
+
+/* Pil Utama: Tambah / Edit Catatan */
+.idn-p-note-trigger .idn-p-note-trigger__btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    height: 36px !important;
+    padding: 0 14px !important;
+    border-radius: 999px !important;
+    border: 1px solid transparent !important;
+    background: #0f172a !important;
+    color: #ffffff !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
+}
+
+.idn-p-note-trigger .idn-p-note-trigger__btn:hover {
+    background: #1e293b !important;
+}
+
+.idn-p-note-trigger .idn-p-note-trigger__btn:active {
+    transform: scale(0.97) !important;
+}
+
+/* Pil Sekunder: Lapor Salah (Soft Crimson Elegan, Bukan Blok Merah Kasar) */
+.idn-p-note-trigger .idn-p-note-trigger__btn.idn-p-note-trigger__report {
+    background: rgba(220, 38, 38, 0.09) !important;
+    border: 1px solid rgba(220, 38, 38, 0.22) !important;
+    color: #b91c1c !important;
+}
+
+.idn-p-note-trigger .idn-p-note-trigger__btn.idn-p-note-trigger__report:hover {
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+/* Tombol Tutup Bulat Bersih */
+.idn-p-note-trigger .idn-p-note-trigger__close {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: rgba(15, 23, 42, 0.06) !important;
+    color: #475569 !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.idn-p-note-trigger .idn-p-note-trigger__close:hover {
+    background: rgba(15, 23, 42, 0.12) !important;
+    color: #0f172a !important;
+}
+
+/* Tombol Melayang Saat Blok Teks (Diselaraskan) */
+.idn-cr-sel-btn {
+    z-index: 999997 !important;
+    height: 36px !important;
+    padding: 0 14px !important;
+    border-radius: 999px !important;
+    background: rgba(15, 23, 42, 0.94) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.26) !important;
+    backdrop-filter: blur(12px) !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+}
+
+/* 3. MODAL TAMBAH / EDIT CATATAN PARAGRAF (.idn-note-modal) */
+.idn-note-modal {
+    z-index: 1000005 !important;
+    bottom: 16px !important;
+    border-radius: 20px !important;
+    padding: 18px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.26) !important;
+    color: #0f172a !important;
+}
+
+.idn-note-modal__head {
+    padding-bottom: 10px !important;
+    margin-bottom: 12px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+}
+
+.idn-note-modal__quote {
+    padding: 10px 12px !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left: 3px solid #2563eb !important;
+    color: #475569 !important;
+    opacity: 1 !important;
+    font-style: italic !important;
+}
+
+.idn-note-modal textarea {
+    border-radius: 12px !important;
+    padding: 11px 13px !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.idn-note-modal textarea:focus {
+    outline: none !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+.idn-note-btn-primary,
+.idn-note-btn-danger {
+    height: 38px !important;
+    padding: 0 16px !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+/* 4. MODAL LAPOR KESALAHAN (.idn-cr-overlay & .idn-cr-modal) */
+.idn-cr-overlay {
+    z-index: 1000006 !important;
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+.idn-cr-pick-banner,
+.idn-cr-jump-banner {
+    z-index: 1000007 !important;
+}
+
+.idn-cr-toast,
+.idn-lp-toast {
+    z-index: 1000008 !important;
+}
+
+.idn-cr-modal {
+    border-radius: 20px !important;
+    padding: 20px !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28) !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.idn-cr-modal__head {
+    padding-bottom: 12px !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+.idn-cr-close {
+    border-radius: 50% !important;
+    transition: background-color 0.15s ease !important;
+}
+
+.idn-cr-loc-box {
+    border-radius: 12px !important;
+    padding: 12px 13px !important;
+}
+
+.idn-cr-preview {
+    border-left-color: #2563eb !important;
+    font-style: italic !important;
+}
+
+.idn-cr-mini-btn {
+    border-radius: 8px !important;
+    padding: 4px 10px !important;
+    font-weight: 700 !important;
+}
+
+.idn-cr-chip {
+    padding: 6px 12px !important;
+    font-weight: 600 !important;
+}
+
+.idn-cr-chip.is-active {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+.idn-cr-form input[type="text"],
+.idn-cr-form textarea {
+    border-radius: 11px !important;
+    padding: 10px 12px !important;
+}
+
+.idn-cr-form input[type="text"]:focus,
+.idn-cr-form textarea:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+.idn-cr-btn-cancel,
+.idn-cr-btn-submit {
+    height: 40px !important;
+    padding: 0 18px !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+}
+
+.idn-cr-btn-submit {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25) !important;
+}
+
+/* 5. KARTU LAPOR RINGKAS DI AKHIR BAB (.idn-cr-footer-card) */
+.idn-cr-footer-card {
+    max-width: 708px !important;
+    margin: 28px auto 14px auto !important;
+    padding: 16px 18px !important;
+    border-radius: 14px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    box-sizing: border-box !important;
+}
+
+.idn-cr-footer-card__btn {
+    border-radius: 999px !important;
+    padding: 9px 16px !important;
+    font-weight: 700 !important;
+    background: rgba(220, 38, 38, 0.08) !important;
+    border: 1px solid rgba(220, 38, 38, 0.24) !important;
+    color: #b91c1c !important;
+}
+
+/* ==========================================================================
+   6. ADAPTASI PENUH 5 MODE WARNA
+   ========================================================================== */
+
+/* A. Mode Gelap Standar (body.text-ui-light) */
+body.text-ui-light .reading-content p.idn-scene-p.is-p-selected {
+    background-color: rgba(56, 189, 248, 0.11) !important;
+    box-shadow: inset 3px 0 0 #38bdf8 !important;
+}
+
+body.text-ui-light .reading-content p.idn-scene-p.has-scene-bookmark:not(.is-p-selected) {
+    box-shadow: inset 3px 0 0 rgba(56, 189, 248, 0.5) !important;
+}
+
+body.text-ui-light .idn-scene-note-badge {
+    background: rgba(56, 189, 248, 0.12) !important;
+    border-color: rgba(56, 189, 248, 0.28) !important;
+    color: #7dd3fc !important;
+}
+
+body.text-ui-light .idn-p-note-trigger {
+    background: rgba(20, 25, 38, 0.94) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52) !important;
+    color: #f8fafc !important;
+}
+
+body.text-ui-light .idn-p-note-trigger .idn-p-note-trigger__btn {
+    background: #38bdf8 !important;
+    color: #0f172a !important;
+}
+
+body.text-ui-light .idn-p-note-trigger .idn-p-note-trigger__btn:hover {
+    background: #7dd3fc !important;
+}
+
+body.text-ui-light .idn-p-note-trigger .idn-p-note-trigger__btn.idn-p-note-trigger__report {
+    background: rgba(248, 113, 113, 0.14) !important;
+    border-color: rgba(248, 113, 113, 0.3) !important;
+    color: #fca5a5 !important;
+}
+
+body.text-ui-light .idn-p-note-trigger .idn-p-note-trigger__btn.idn-p-note-trigger__report:hover {
+    background: #ef4444 !important;
+    border-color: #ef4444 !important;
+    color: #ffffff !important;
+}
+
+body.text-ui-light .idn-p-note-trigger .idn-p-note-trigger__close {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #cbd5e1 !important;
+}
+
+body.text-ui-light .idn-p-note-trigger .idn-p-note-trigger__close:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+}
+
+body.text-ui-light .idn-note-modal {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #f8fafc !important;
+}
+
+body.text-ui-light .idn-note-modal__head {
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.text-ui-light .idn-note-modal__quote {
+    background: #0f172a !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    border-left-color: #38bdf8 !important;
+    color: #cbd5e1 !important;
+}
+
+body.text-ui-light .idn-cr-modal {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #f8fafc !important;
+}
+
+body.text-ui-light .idn-cr-preview {
+    border-left-color: #38bdf8 !important;
+}
+
+body.text-ui-light .idn-cr-chip.is-active {
+    background: #38bdf8 !important;
+    border-color: #38bdf8 !important;
+    color: #0f172a !important;
+}
+
+body.text-ui-light .idn-cr-footer-card {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    color: #e2e8f0 !important;
+}
+
+body.text-ui-light .idn-cr-footer-card__btn {
+    background: rgba(248, 113, 113, 0.12) !important;
+    border-color: rgba(248, 113, 113, 0.3) !important;
+    color: #fca5a5 !important;
+}
+
+/* B. Kertas AMOLED (body.idn-paper-amoled) */
+body.idn-paper-amoled .reading-content p.idn-scene-p.is-p-selected,
+body.text-ui-light.idn-paper-amoled .reading-content p.idn-scene-p.is-p-selected {
+    background-color: rgba(56, 189, 248, 0.12) !important;
+    box-shadow: inset 3px 0 0 #38bdf8 !important;
+}
+
+body.idn-paper-amoled .idn-scene-note-badge,
+body.text-ui-light.idn-paper-amoled .idn-scene-note-badge {
+    background: rgba(56, 189, 248, 0.12) !important;
+    border-color: rgba(56, 189, 248, 0.28) !important;
+    color: #7dd3fc !important;
+}
+
+body.idn-paper-amoled .idn-p-note-trigger,
+body.text-ui-light.idn-paper-amoled .idn-p-note-trigger {
+    background: rgba(18, 18, 22, 0.95) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.8) !important;
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled .idn-p-note-trigger .idn-p-note-trigger__btn,
+body.text-ui-light.idn-paper-amoled .idn-p-note-trigger .idn-p-note-trigger__btn {
+    background: #f4f4f5 !important;
+    color: #09090b !important;
+}
+
+body.idn-paper-amoled .idn-p-note-trigger .idn-p-note-trigger__btn.idn-p-note-trigger__report,
+body.text-ui-light.idn-paper-amoled .idn-p-note-trigger .idn-p-note-trigger__btn.idn-p-note-trigger__report {
+    background: rgba(248, 113, 113, 0.15) !important;
+    border-color: rgba(248, 113, 113, 0.32) !important;
+    color: #fca5a5 !important;
+}
+
+body.idn-paper-amoled .idn-p-note-trigger .idn-p-note-trigger__close,
+body.text-ui-light.idn-paper-amoled .idn-p-note-trigger .idn-p-note-trigger__close {
+    background: rgba(255, 255, 255, 0.09) !important;
+    color: #d4d4d8 !important;
+}
+
+body.idn-paper-amoled .idn-note-modal,
+body.text-ui-light.idn-paper-amoled .idn-note-modal,
+body.idn-paper-amoled .idn-cr-modal,
+body.text-ui-light.idn-paper-amoled .idn-cr-modal,
+body.idn-paper-amoled .idn-cr-footer-card,
+body.text-ui-light.idn-paper-amoled .idn-cr-footer-card {
+    background: #111114 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled .idn-note-modal__quote,
+body.text-ui-light.idn-paper-amoled .idn-note-modal__quote {
+    background: #09090b !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    border-left-color: #38bdf8 !important;
+    color: #a1a1aa !important;
+}
+
+body.idn-paper-amoled .idn-cr-chip.is-active,
+body.text-ui-light.idn-paper-amoled .idn-cr-chip.is-active {
+    background: #f4f4f5 !important;
+    border-color: #f4f4f5 !important;
+    color: #09090b !important;
+}
+
+/* C. Kertas Sepia (body.idn-paper-sepia) */
+body.idn-paper-sepia .reading-content p.idn-scene-p.is-p-selected,
+body.text-ui-light.idn-paper-sepia .reading-content p.idn-scene-p.is-p-selected {
+    background-color: rgba(120, 82, 48, 0.11) !important;
+    box-shadow: inset 3px 0 0 #7c4a2d !important;
+}
+
+body.idn-paper-sepia .idn-scene-note-badge,
+body.text-ui-light.idn-paper-sepia .idn-scene-note-badge {
+    background: rgba(120, 82, 48, 0.12) !important;
+    border-color: rgba(120, 82, 48, 0.28) !important;
+    color: #5c3a21 !important;
+}
+
+body.idn-paper-sepia .idn-p-note-trigger,
+body.text-ui-light.idn-paper-sepia .idn-p-note-trigger {
+    background: rgba(246, 239, 226, 0.96) !important;
+    border-color: #d2c0a3 !important;
+    box-shadow: 0 12px 30px rgba(59, 47, 36, 0.22) !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia .idn-p-note-trigger .idn-p-note-trigger__btn,
+body.text-ui-light.idn-paper-sepia .idn-p-note-trigger .idn-p-note-trigger__btn {
+    background: #4a3728 !important;
+    color: #f6efe2 !important;
+}
+
+body.idn-paper-sepia .idn-p-note-trigger .idn-p-note-trigger__btn.idn-p-note-trigger__report,
+body.text-ui-light.idn-paper-sepia .idn-p-note-trigger .idn-p-note-trigger__btn.idn-p-note-trigger__report {
+    background: rgba(185, 28, 28, 0.1) !important;
+    border-color: rgba(185, 28, 28, 0.28) !important;
+    color: #991b1b !important;
+}
+
+body.idn-paper-sepia .idn-p-note-trigger .idn-p-note-trigger__close,
+body.text-ui-light.idn-paper-sepia .idn-p-note-trigger .idn-p-note-trigger__close {
+    background: #e6d8c0 !important;
+    color: #4a3728 !important;
+}
+
+body.idn-paper-sepia .idn-note-modal,
+body.text-ui-light.idn-paper-sepia .idn-note-modal,
+body.idn-paper-sepia .idn-cr-modal,
+body.text-ui-light.idn-paper-sepia .idn-cr-modal,
+body.idn-paper-sepia .idn-cr-footer-card,
+body.text-ui-light.idn-paper-sepia .idn-cr-footer-card {
+    background: #efe5d3 !important;
+    border-color: #dac9ad !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia .idn-note-modal__head,
+body.text-ui-light.idn-paper-sepia .idn-note-modal__head {
+    border-bottom-color: #dac9ad !important;
+}
+
+body.idn-paper-sepia .idn-note-modal__quote,
+body.text-ui-light.idn-paper-sepia .idn-note-modal__quote {
+    background: #f6efe2 !important;
+    border-color: #dac9ad !important;
+    border-left-color: #7c4a2d !important;
+    color: #5c4938 !important;
+}
+
+body.idn-paper-sepia .idn-cr-preview,
+body.text-ui-light.idn-paper-sepia .idn-cr-preview {
+    border-left-color: #7c4a2d !important;
+}
+
+body.idn-paper-sepia .idn-cr-chip.is-active,
+body.text-ui-light.idn-paper-sepia .idn-cr-chip.is-active {
+    background: #4a3728 !important;
+    border-color: #4a3728 !important;
+    color: #f6efe2 !important;
+}
+
+/* D. Kertas Putih Paksa saat Mode Gelap Situs Aktif */
+body.text-ui-light.idn-paper-white .reading-content p.idn-scene-p.is-p-selected {
+    background-color: rgba(37, 99, 235, 0.08) !important;
+    box-shadow: inset 3px 0 0 #2563eb !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-scene-note-badge {
+    background: rgba(37, 99, 235, 0.09) !important;
+    border-color: rgba(37, 99, 235, 0.22) !important;
+    color: #1d4ed8 !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-p-note-trigger {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16) !important;
+    color: #0f172a !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-p-note-trigger .idn-p-note-trigger__btn {
+    background: #0f172a !important;
+    color: #ffffff !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-p-note-trigger .idn-p-note-trigger__btn.idn-p-note-trigger__report {
+    background: rgba(220, 38, 38, 0.09) !important;
+    border-color: rgba(220, 38, 38, 0.22) !important;
+    color: #b91c1c !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-p-note-trigger .idn-p-note-trigger__close {
+    background: rgba(15, 23, 42, 0.06) !important;
+    color: #475569 !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-note-modal,
+body.text-ui-light.idn-paper-white .idn-cr-modal {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-note-modal__quote,
+body.text-ui-light.idn-paper-white .idn-cr-footer-card {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #334155 !important;
+}
+
+body.text-ui-light.idn-paper-white .idn-cr-chip.is-active {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+/* 7. PENYESUAIAN LAYAR HP SEMPIT & PC */
+@media (max-width: 400px) {
+    .idn-p-note-trigger {
+        padding: 4px !important;
+        gap: 4px !important;
+    }
+    .idn-p-note-trigger .idn-p-note-trigger__btn {
+        height: 34px !important;
+        padding: 0 11px !important;
+        font-size: 11.5px !important;
+        gap: 4px !important;
+    }
+    .idn-p-note-trigger .idn-p-note-trigger__close {
+        width: 32px !important;
+        height: 32px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .idn-cr-modal {
+        border-radius: 22px 22px 0 0 !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .idn-p-note-trigger {
+        bottom: 88px !important;
+    }
+    .idn-note-modal {
+        bottom: 88px !important;
+    }
+}
+
+/* ========================================================
+   AKTIFKAN INDENTASI PADA PARAGRAF AWAL CHAPTER
+   Tetap sinkron dengan tombol Awal Paragraf (Menjorok / Lurus)
+   ======================================================== */
+html:not([data-idn-indent="off"]) .reading-content .text-left p:first-child,
+html:not([data-idn-indent="off"]) .reading-content .text-left p:first-of-type,
+html:not([data-idn-indent="off"]) .reading-content > p:first-child,
+html:not([data-idn-indent="off"]) .reading-content > p:first-of-type,
+body.idn-indent-on .reading-content .text-left p:first-child,
+body.idn-indent-on .reading-content .text-left p:first-of-type,
+body.idn-indent-on .reading-content > p:first-child,
+body.idn-indent-on .reading-content > p:first-of-type {
+    text-indent: 2em !important;
+}
+
+html[data-idn-indent="off"] .reading-content .text-left p,
+html[data-idn-indent="off"] .reading-content > p,
+body.idn-indent-off .reading-content .text-left p,
+body.idn-indent-off .reading-content > p {
+    text-indent: 0 !important;
+}
+
+/* ========================================================
+   CAKUPAN PENUH INDENTASI & PERATAAN UNTUK SEMUA STRUKTUR CHAPTER
+   ======================================================== */
+html[data-idn-indent="off"] .reading-content p,
+body.idn-indent-off .reading-content p {
+    text-indent: 0 !important;
+}
+
+html:not([data-idn-indent="off"]) .reading-content p,
+body.idn-indent-on .reading-content p {
+    text-indent: 2em !important;
+}
+
+html[data-idn-align="left"] .reading-content p,
+body.idn-align-left .reading-content p {
+    text-align: left !important;
+}
+
+html[data-idn-align="justify"] .reading-content p,
+body.idn-align-justify .reading-content p {
+    text-align: justify !important;
+}

@@ -1,0 +1,323 @@
+/* ==========================================================================
+   IDNOVELAND EPUB DOWNLOADER — COMPACT MINIMAL UI (HP & PC | LIGHT & DARK)
+   ========================================================================== */
+
+.idn-epub-trigger-wrap {
+	margin-top: 10px;
+	width: 100%;
+}
+
+.idn-epub-trigger-wrap.is-in-hero {
+	margin-top: 0;
+}
+
+.idn-epub-trigger-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	height: 42px;
+	padding: 0 16px;
+	border-radius: 10px;
+	border: 1px solid #cbd5e1;
+	background: #ffffff;
+	color: #0f172a;
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	cursor: pointer;
+	transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.idn-epub-trigger-btn:hover {
+	background: #f1f5f9;
+	border-color: #94a3b8;
+}
+
+body.text-ui-light .idn-epub-trigger-btn {
+	background: #141926;
+	color: #f8fafc;
+	border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.text-ui-light .idn-epub-trigger-btn:hover {
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Varian menyatu di dalam Hero Profil (#0f172a pada Mode Terang & Gelap) */
+.idn-epub-trigger-wrap.is-in-hero .idn-epub-trigger-btn {
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	color: #f1f5f9;
+	height: 40px;
+	border-radius: 11px;
+}
+
+.idn-epub-trigger-wrap.is-in-hero .idn-epub-trigger-btn:hover {
+	background: rgba(255, 255, 255, 0.15);
+	border-color: rgba(255, 255, 255, 0.24);
+	color: #ffffff;
+}
+
+.idn-epub-ico {
+	flex-shrink: 0;
+	display: block;
+}
+
+@media (min-width: 992px) {
+	.idn-epub-trigger-wrap.is-in-hero {
+		max-width: 680px;
+	}
+	.idn-epub-trigger-wrap.is-in-hero .idn-epub-trigger-btn {
+		width: auto;
+		min-width: 156px;
+		padding: 0 18px;
+	}
+}
+
+/* Modal Backdrop & Dialog */
+.idn-epub-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 99990;
+	background: rgba(2, 6, 23, 0.62);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.idn-epub-modal-backdrop.is-open {
+	opacity: 1;
+	visibility: visible;
+}
+
+.idn-epub-modal {
+	--ep-bg: #ffffff;
+	--ep-surface: #f8fafc;
+	--ep-border: #e2e8f0;
+	--ep-text: #0f172a;
+	--ep-muted: #64748b;
+	--ep-btn-bg: #0f172a;
+	--ep-btn-fg: #ffffff;
+
+	width: 100%;
+	max-width: 400px;
+	background: var(--ep-bg);
+	color: var(--ep-text);
+	border-radius: 14px;
+	border: 1px solid var(--ep-border);
+	box-shadow: 0 18px 42px rgba(2, 6, 23, 0.22);
+	overflow: hidden;
+	transform: translateY(10px);
+	transition: transform 0.2s ease;
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.idn-epub-modal-backdrop.is-open .idn-epub-modal {
+	transform: translateY(0);
+}
+
+body.text-ui-light .idn-epub-modal {
+	--ep-bg: #141926;
+	--ep-surface: #0f172a;
+	--ep-border: rgba(255, 255, 255, 0.1);
+	--ep-text: #f8fafc;
+	--ep-muted: #94a3b8;
+	--ep-btn-bg: #f8fafc;
+	--ep-btn-fg: #0f172a;
+	box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+
+.idn-epub-modal__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--ep-border);
+}
+
+.idn-epub-modal__title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--ep-text);
+	letter-spacing: -0.01em;
+}
+
+.idn-epub-modal__close {
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+	border: none;
+	background: transparent;
+	color: var(--ep-muted);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.idn-epub-modal__close:hover {
+	background: var(--ep-surface);
+	color: var(--ep-text);
+}
+
+.idn-epub-modal__body {
+	padding: 16px;
+}
+
+.idn-epub-novel-name {
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.4;
+	color: var(--ep-text);
+	margin: 0 0 5px;
+}
+
+/* Status Baris Sederhana */
+.idn-epub-status-line {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--ep-muted);
+	margin-bottom: 12px;
+}
+
+.idn-epub-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #94a3b8;
+	flex-shrink: 0;
+}
+
+.idn-epub-status-line.is-ready .idn-epub-dot {
+	background: #10b981;
+}
+
+.idn-epub-status-line.is-busy .idn-epub-dot {
+	background: #d97706;
+}
+
+/* Daftar Spesifikasi Padat */
+.idn-epub-specs {
+	margin: 0 0 14px;
+	padding: 2px 0;
+	border-top: 1px solid var(--ep-border);
+	border-bottom: 1px solid var(--ep-border);
+}
+
+.idn-epub-spec-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 7px 0;
+	font-size: 13px;
+}
+
+.idn-epub-spec-row + .idn-epub-spec-row {
+	border-top: 1px solid var(--ep-border);
+}
+
+.idn-epub-spec-row dt {
+	margin: 0;
+	color: var(--ep-muted);
+	font-weight: 500;
+}
+
+.idn-epub-spec-row dd {
+	margin: 0;
+	color: var(--ep-text);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Tombol Aksi Utama Monokrom Kontras */
+.idn-epub-action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	height: 42px;
+	padding: 0 16px;
+	border-radius: 10px;
+	border: none;
+	background: var(--ep-btn-bg);
+	color: var(--ep-btn-fg) !important;
+	font-size: 13.5px;
+	font-weight: 700;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: opacity 0.15s ease;
+}
+
+.idn-epub-action-btn:hover {
+	opacity: 0.9;
+}
+
+.idn-epub-action-btn[disabled] {
+	opacity: 0.55;
+	cursor: wait;
+}
+
+.idn-epub-spinner {
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: idnEpubSpin 0.7s linear infinite;
+}
+
+@keyframes idnEpubSpin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.idn-epub-error {
+	padding: 10px 12px;
+	border-radius: 8px;
+	border: 1px solid rgba(220, 38, 38, 0.25);
+	background: rgba(220, 38, 38, 0.08);
+	color: #dc2626;
+	font-size: 12.5px;
+	line-height: 1.5;
+	margin-bottom: 12px;
+}
+
+body.text-ui-light .idn-epub-error {
+	color: #fca5a5;
+	border-color: rgba(248, 113, 113, 0.25);
+}
+
+@media (max-width: 767px) {
+	.idn-epub-modal-backdrop {
+		align-items: flex-end;
+		padding: 0;
+	}
+	.idn-epub-modal {
+		max-width: 100%;
+		border-radius: 16px 16px 0 0;
+		border-left: none;
+		border-right: none;
+		border-bottom: none;
+		transform: translateY(20px);
+	}
+	.idn-epub-modal-backdrop.is-open .idn-epub-modal {
+		transform: translateY(0);
+	}
+}

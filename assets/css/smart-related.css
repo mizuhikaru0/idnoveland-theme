@@ -1,0 +1,797 @@
+/* ==========================================================================
+   SMART REKOMENDASI SERUPA - IDNOVELAND
+   Modern, Ramah Mata, Bebas Tanggal, & Full Fitur
+   Kompatibel HP & PC | Mode Terang & Mode Gelap (body.text-ui-light)
+   ========================================================================== */
+
+/* Sembunyikan blok bawaan Madara sejak awal agar tidak berkedip */
+body.idn-has-smart-related .related-manga {
+    display: none !important;
+}
+
+.idn-srel,
+.idn-srel *,
+.idn-srel-modal,
+.idn-srel-modal * {
+    box-sizing: border-box;
+}
+
+.idn-srel {
+    margin: 28px 0 12px 0;
+    padding-top: 4px;
+    width: 100%;
+    clear: both;
+}
+
+/* 1. Header Seksi Modern */
+.idn-srel__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.idn-srel__title-wrap {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.idn-srel__title {
+    margin: 0 !important;
+    padding: 0 0 0 11px !important;
+    border-left: 3.5px solid #38bdf8;
+    font-size: 1.12rem !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.015em;
+    color: #0f172a !important;
+    text-transform: none !important;
+}
+
+body.text-ui-light .idn-srel__title {
+    color: #f8fafc !important;
+}
+
+.idn-srel__sub {
+    margin: 4px 0 0 14px !important;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #64748b;
+}
+
+body.text-ui-light .idn-srel__sub {
+    color: #94a3b8;
+}
+
+.idn-srel__actions {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.idn-srel__icon-btn,
+.idn-srel__more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #0f172a !important;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none !important;
+    text-transform: none !important;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.idn-srel__icon-btn:hover,
+.idn-srel__more-btn:hover {
+    background: #e2e8f0;
+    transform: translateY(-1px);
+}
+
+.idn-srel__icon-btn.is-active {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+    color: #0369a1 !important;
+}
+
+body.text-ui-light .idn-srel__icon-btn,
+body.text-ui-light .idn-srel__more-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.11);
+    color: #f8fafc !important;
+}
+
+body.text-ui-light .idn-srel__icon-btn:hover,
+body.text-ui-light .idn-srel__more-btn:hover,
+body.text-ui-light .idn-srel__icon-btn.is-active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.36);
+    color: #38bdf8 !important;
+}
+
+/* 2. Tab Kurasi Pintar */
+.idn-srel__tabs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.idn-srel__tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.idn-srel__tab {
+    flex: 0 0 auto;
+    height: 31px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+}
+
+.idn-srel__tab:hover {
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.idn-srel__tab.is-active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}
+
+body.text-ui-light .idn-srel__tab {
+    background: #141926;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+}
+
+body.text-ui-light .idn-srel__tab:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+}
+
+body.text-ui-light .idn-srel__tab.is-active {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #0b1120;
+}
+
+/* 3. Daftar Kartu: Grid Default (2 Kolom HP, 4 Kolom PC) & Mode Geser */
+.idn-srel__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 11px;
+    width: 100%;
+    transition: opacity 0.18s ease;
+}
+
+.idn-srel__list.is-fading {
+    opacity: 0.45;
+}
+
+@media (min-width: 768px) {
+    .idn-srel__list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+.idn-srel__list.is-carousel {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+}
+
+.idn-srel__list.is-carousel .idn-srel-card {
+    flex: 0 0 162px;
+    width: 162px;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+    .idn-srel__list.is-carousel .idn-srel-card {
+        flex: 0 0 212px;
+        width: 212px;
+    }
+}
+
+/* 4. Desain Kartu Modern & Ramah Mata */
+.idn-srel-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.idn-srel-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+}
+
+body.text-ui-light .idn-srel-card {
+    background: #141926;
+    border-color: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+body.text-ui-light .idn-srel-card:hover {
+    border-color: rgba(56, 189, 248, 0.34);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+}
+
+/* Sampul 3:4 dengan Overlay Halus */
+.idn-srel-card__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #0f172a;
+    overflow: hidden;
+}
+
+.idn-srel-card__cover-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.idn-srel-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.idn-srel-card:hover .idn-srel-card__media img {
+    transform: scale(1.045);
+}
+
+.idn-srel-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.82) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.idn-srel-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 3;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.idn-srel-badge.is-completed {
+    background: rgba(5, 150, 105, 0.92);
+}
+
+.idn-srel-badge.is-hiatus {
+    background: rgba(217, 119, 6, 0.92);
+}
+
+.idn-srel-score {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.84);
+    border: 1px solid rgba(250, 204, 21, 0.38);
+    color: #f8fafc;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.1;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.idn-srel-score .idn-star {
+    color: #facc15;
+}
+
+/* Strip Bawah Sampul: Jumlah Chapter & Tombol Intip */
+.idn-srel-card__bar {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.idn-srel-ch {
+    font-size: 11px;
+    font-weight: 700;
+    color: #f1f5f9;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.idn-srel-peek-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(15, 23, 42, 0.78);
+    color: #f8fafc;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.idn-srel-peek-btn:hover {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #0b1120;
+}
+
+/* Badan Kartu: Judul + Genre + Info Kecocokan/Status Baca */
+.idn-srel-card__body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 11px 11px 11px;
+    min-width: 0;
+}
+
+.idn-srel-card__title {
+    margin: 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.34 !important;
+}
+
+.idn-srel-card__title a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+body.text-ui-light .idn-srel-card__title a {
+    color: #f8fafc !important;
+}
+
+.idn-srel-card__genres {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow: hidden;
+}
+
+.idn-srel-gchip {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    background: #f1f5f9;
+    color: #475569;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.idn-srel-gchip.is-match {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+body.text-ui-light .idn-srel-gchip {
+    background: rgba(255, 255, 255, 0.06);
+    color: #94a3b8;
+}
+
+body.text-ui-light .idn-srel-gchip.is-match {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+}
+
+.idn-srel-card__meta {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+body.text-ui-light .idn-srel-card__meta {
+    border-top-color: rgba(255, 255, 255, 0.06);
+    color: #94a3b8;
+}
+
+.idn-srel-match-txt {
+    color: #0284c7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.text-ui-light .idn-srel-match-txt {
+    color: #38bdf8;
+}
+
+.idn-srel-read-tag {
+    color: #059669;
+    white-space: nowrap;
+}
+
+body.text-ui-light .idn-srel-read-tag {
+    color: #34d399;
+}
+
+/* Tombol Tampilkan Lainnya */
+.idn-srel__foot {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.idn-srel__loadmore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.idn-srel__loadmore:hover {
+    background: #e2e8f0;
+}
+
+body.text-ui-light .idn-srel__loadmore {
+    background: #141926;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+}
+
+body.text-ui-light .idn-srel__loadmore:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #38bdf8;
+}
+
+/* ==========================================================================
+   QUICK PREVIEW BOTTOM SHEET (HP) / MODAL (PC)
+   ========================================================================== */
+.idn-srel-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.idn-srel-modal[hidden] {
+    display: none !important;
+}
+
+.idn-srel-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.idn-srel-modal__sheet {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 540px;
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 20px 20px 0 0;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 12px 18px 22px 18px;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35);
+    animation: idnSrelSlideUp 0.22s ease-out;
+}
+
+body.text-ui-light .idn-srel-modal__sheet {
+    background: #141926;
+    color: #f8fafc;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 768px) {
+    .idn-srel-modal {
+        align-items: center;
+        padding: 20px;
+    }
+
+    .idn-srel-modal__sheet {
+        border-radius: 18px;
+        padding: 20px 22px 22px 22px;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    body.text-ui-light .idn-srel-modal__sheet {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .idn-srel-modal__handle {
+        display: none;
+    }
+}
+
+.idn-srel-modal__handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: #cbd5e1;
+    margin: 0 auto 12px auto;
+}
+
+body.text-ui-light .idn-srel-modal__handle {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.idn-srel-modal__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.text-ui-light .idn-srel-modal__close {
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+}
+
+.idn-srel-pv-top {
+    display: flex;
+    gap: 14px;
+    padding-right: 34px;
+}
+
+.idn-srel-pv-cover {
+    flex: 0 0 88px;
+    width: 88px;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.idn-srel-pv-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.idn-srel-pv-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.idn-srel-pv-title {
+    margin: 0 0 7px 0 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    color: inherit !important;
+}
+
+.idn-srel-pv-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 7px;
+}
+
+.idn-srel-pv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #334155;
+}
+
+body.text-ui-light .idn-srel-pv-pill {
+    background: rgba(255, 255, 255, 0.07);
+    color: #e2e8f0;
+}
+
+.idn-srel-pv-pill.is-star {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+body.text-ui-light .idn-srel-pv-pill.is-star {
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.14);
+}
+
+.idn-srel-pv-author {
+    font-size: 12px;
+    color: #64748b;
+}
+
+body.text-ui-light .idn-srel-pv-author {
+    color: #94a3b8;
+}
+
+.idn-srel-pv-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.idn-srel-pv-syn {
+    margin: 12px 0 18px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+body.text-ui-light .idn-srel-pv-syn {
+    color: #cbd5e1;
+}
+
+.idn-srel-pv-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.idn-srel-pv-actions.is-single {
+    grid-template-columns: 1fr;
+}
+
+.idn-srel-pv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.idn-srel-pv-btn:hover {
+    transform: translateY(-1px);
+}
+
+.idn-srel-pv-btn--primary {
+    background: #38bdf8;
+    color: #0b1120 !important;
+}
+
+.idn-srel-pv-btn--secondary {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #0f172a !important;
+}
+
+body.text-ui-light .idn-srel-pv-btn--secondary {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f8fafc !important;
+}
+
+@media (max-width: 520px) {
+    .idn-srel__btn-lbl {
+        display: none;
+    }
+
+    .idn-srel__sub {
+        font-size: 11.5px;
+    }
+
+    .idn-srel-card__body {
+        padding: 9px 10px 10px 10px;
+    }
+
+    .idn-srel-card__title {
+        font-size: 13px !important;
+    }
+}
+
+@keyframes idnSrelSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

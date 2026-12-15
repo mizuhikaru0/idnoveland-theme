@@ -1,0 +1,1057 @@
+@charset "UTF-8";
+/* ==========================================================================
+   IDNOVELAND SIGNATURE CHAPTER DRAWER (ORIGINAL UI)
+   - HP: Docked Bottom Sheet menyatu dengan Bottom Bar
+   - PC (>= 900px): Floating Left Side Drawer bergaya E-Book Reader
+   - Fix Stacking Z-Index (Bebas Blur Backdrop), Posisi Bottom Bar, & Kontras 5 Mode
+   ========================================================================== */
+
+body.idn-toc-open {
+    overflow: hidden !important;
+}
+
+/* Pastikan urutan lapisan tegas: Backdrop < Laci Chapter < Bottom Bar (tanpa sentuh transform!) */
+body.idn-toc-open #idn-sheet-backdrop,
+body.idn-toc-open .idn-sheet-backdrop {
+    z-index: 999990 !important;
+}
+
+body.idn-toc-open #idn-bottom-bar {
+    z-index: 1000002 !important;
+}
+
+/* Wadah Utama: HP (Docked Bottom Sheet) */
+#idn-toc-sheet.idn-toc-sheet {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 60px !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    height: 76vh !important;
+    max-height: calc(100vh - 76px) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 22px 22px 0 0 !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-bottom: none !important;
+    box-shadow: 0 -16px 44px rgba(15, 23, 42, 0.22) !important;
+    color: #0f172a !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    z-index: 1000000 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(105%) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+#idn-toc-sheet.idn-toc-sheet.is-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+}
+
+/* Wadah Utama: PC (Floating Left Side Drawer setinggi layar) */
+@media (min-width: 900px) {
+    #idn-toc-sheet.idn-toc-sheet {
+        left: 16px !important;
+        right: auto !important;
+        top: 16px !important;
+        bottom: 16px !important;
+        width: 396px !important;
+        max-width: calc(100vw - 32px) !important;
+        height: auto !important;
+        max-height: calc(100vh - 32px) !important;
+        margin: 0 !important;
+        border-radius: 20px !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24) !important;
+        transform: translateX(-110%) !important;
+    }
+
+    #idn-toc-sheet.idn-toc-sheet.is-open {
+        transform: translateX(0) !important;
+    }
+
+    .idn-toc-handle-bar {
+        display: none !important;
+    }
+}
+
+/* 1. Handle Tarik (Khusus HP) & Header Identitas Novel */
+.idn-toc-top {
+    padding: 10px 16px 12px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.idn-toc-handle-bar {
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    margin: 0 auto 12px auto;
+}
+
+.idn-toc-head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.idn-toc-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.idn-toc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #2563eb;
+    margin-bottom: 2px;
+}
+
+.idn-toc-title {
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    color: #0f172a !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.idn-toc-head-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.idn-toc-info-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #334155 !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+}
+
+.idn-toc-info-btn:hover {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff !important;
+}
+
+.idn-toc-close-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.idn-toc-close-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Bilah Progres Baca Mini di Dalam Header */
+.idn-toc-progress-box {
+    margin-top: 10px;
+}
+
+.idn-toc-progress-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.idn-toc-progress-track {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.idn-toc-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f172a 0%, #2563eb 100%);
+    transition: width 0.3s ease;
+}
+
+/* 2. Kontrol Pencarian Kapsul & Aksi Filter */
+.idn-toc-controls {
+    padding: 10px 14px 8px 14px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.idn-toc-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.idn-toc-search-ico {
+    position: absolute;
+    left: 12px;
+    color: #64748b;
+    display: inline-flex;
+    pointer-events: none;
+}
+
+.idn-toc-search-input {
+    width: 100% !important;
+    height: 38px !important;
+    padding: 0 34px 0 36px !important;
+    margin: 0 !important;
+    border-radius: 999px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.idn-toc-search-input::placeholder {
+    color: #94a3b8 !important;
+}
+
+.idn-toc-search-input:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+.idn-toc-search-clear {
+    position: absolute;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.idn-toc-search-clear.is-visible {
+    display: inline-flex;
+}
+
+/* Baris Chip Aksi: Filter Belum Dibaca, Urutan, Lompat Posisi */
+.idn-toc-action-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.idn-toc-action-left,
+.idn-toc-action-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.idn-toc-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid #dbe2ea;
+    background: #ffffff;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.idn-toc-chip-btn:hover {
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.idn-toc-chip-btn.is-active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}
+
+/* Segmen Rentang Per 100 Bab */
+.idn-toc-ranges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-top: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.idn-toc-ranges::-webkit-scrollbar {
+    display: none;
+}
+
+.idn-toc-ranges.is-hidden {
+    display: none;
+}
+
+.idn-toc-range-pill {
+    flex: 0 0 auto;
+    height: 27px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.idn-toc-range-pill:hover {
+    color: #0f172a;
+    background: #cbd5e1;
+}
+
+.idn-toc-range-pill.is-active {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+}
+
+/* 3. Area Daftar Kartu Chapter */
+.idn-toc-list {
+    flex: 1 1 auto;
+    min-height: 150px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 12px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.idn-toc-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.idn-toc-list::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35);
+    border-radius: 999px;
+}
+
+.idn-toc-card {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 11px !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    text-decoration: none !important;
+    color: #0f172a !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.14s ease !important;
+    box-sizing: border-box !important;
+}
+
+.idn-toc-card:hover {
+    border-color: #94a3b8 !important;
+    background: #f1f5f9 !important;
+    transform: translateX(2px);
+}
+
+/* Lencana Nomor Mini di Kiri */
+.idn-toc-num {
+    flex: 0 0 auto;
+    min-width: 38px;
+    height: 30px;
+    padding: 0 7px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    font-variant-numeric: tabular-nums;
+}
+
+.idn-toc-card__body {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.idn-toc-card__name {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.32;
+    color: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.idn-toc-card__ext {
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #64748b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Status Sudah Dibaca (Mode Terang) */
+.idn-toc-card.is-read:not(.is-current) {
+    background: #f8fafc !important;
+    border-color: #e8eef5 !important;
+    color: #64748b !important;
+}
+
+.idn-toc-card.is-read:not(.is-current) .idn-toc-num {
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+.idn-toc-read-mark {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #e2e8f0;
+}
+
+/* Status Chapter Aktif (Aksen Biru Idnoveland + Titik Berdenyut) */
+.idn-toc-card.is-current {
+    background: #eff6ff !important;
+    border-color: #2563eb !important;
+    color: #1e3a8a !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14) !important;
+}
+
+.idn-toc-card.is-current .idn-toc-num {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.idn-toc-card.is-current .idn-toc-card__name {
+    font-weight: 800;
+}
+
+.idn-toc-card.is-current .idn-toc-card__ext {
+    color: #1d4ed8;
+}
+
+.idn-toc-live-pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.idn-toc-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+    animation: idnTocPulse 1.8s infinite;
+}
+
+@keyframes idnTocPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75); }
+    70% { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* State Memuat & Kosong */
+.idn-toc-state {
+    padding: 36px 16px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.idn-toc-retry-btn {
+    margin-top: 10px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 9px;
+    border: none;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   SINKRONISASI 5 MODE WARNA (GELAP, AMOLED, SEPIA, PUTIH PAKSA)
+   ========================================================================== */
+
+/* A. Mode Gelap Standar (body.text-ui-light — #0f172a / #141926) */
+body.text-ui-light #idn-toc-sheet.idn-toc-sheet {
+    background: #0f172a !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65) !important;
+    color: #f1f5f9 !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-top {
+    background: #141926;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-handle-bar {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-eyebrow {
+    color: #38bdf8;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-title {
+    color: #f8fafc !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-info-btn,
+body.text-ui-light #idn-toc-sheet .idn-toc-close-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0 !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-info-btn:hover,
+body.text-ui-light #idn-toc-sheet .idn-toc-close-btn:hover {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.4);
+    color: #ffffff !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-progress-meta,
+body.text-ui-light #idn-toc-sheet .idn-toc-card__ext,
+body.text-ui-light #idn-toc-sheet .idn-toc-state {
+    color: #94a3b8;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-progress-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-progress-fill {
+    background: linear-gradient(90deg, #38bdf8 0%, #6366f1 100%);
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-controls {
+    background: #0f172a;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-search-input {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #f8fafc !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-search-input:focus {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-search-clear {
+    background: #334155;
+    color: #f8fafc;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-chip-btn {
+    background: #141926;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-chip-btn.is-active {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #0f172a;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-range-pill {
+    background: rgba(255, 255, 255, 0.07);
+    color: #cbd5e1;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-range-pill.is-active {
+    background: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-card {
+    background: #141926 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    color: #f1f5f9 !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-card:hover {
+    background: #1b2234 !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-num {
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) {
+    background: rgba(20, 25, 38, 0.55) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+    color: #64748b !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) .idn-toc-num {
+    background: rgba(255, 255, 255, 0.05);
+    color: #64748b;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-read-mark {
+    background: rgba(255, 255, 255, 0.06);
+    color: #94a3b8;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-card.is-current {
+    background: rgba(56, 189, 248, 0.11) !important;
+    border-color: rgba(56, 189, 248, 0.55) !important;
+    color: #f8fafc !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-card.is-current .idn-toc-num,
+body.text-ui-light #idn-toc-sheet .idn-toc-live-pill {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-pulse {
+    background: #0f172a;
+}
+
+body.text-ui-light #idn-toc-sheet .idn-toc-card.is-current .idn-toc-card__ext {
+    color: #bae6fd;
+}
+
+/* B. Kertas AMOLED (body.idn-paper-amoled) */
+body.idn-paper-amoled #idn-toc-sheet.idn-toc-sheet,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet.idn-toc-sheet {
+    background: #0a0a0c !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 22px 58px rgba(0, 0, 0, 0.85) !important;
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-top,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-top {
+    background: #111114;
+    border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-handle-bar,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-handle-bar {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-controls,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-controls {
+    background: #0a0a0c;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-eyebrow,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-eyebrow {
+    color: #38bdf8;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-title,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-title {
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-progress-meta,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-progress-meta,
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-card__ext,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-card__ext,
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-state,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-state {
+    color: #a1a1aa;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-search-input,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-search-input,
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-chip-btn,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-chip-btn,
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-card,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-card {
+    background: #141418 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #f4f4f5 !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-card:hover,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-card:hover {
+    background: #1c1c22 !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-info-btn,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-info-btn,
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-close-btn,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-close-btn,
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-range-pill,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-range-pill,
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-num,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-num {
+    background: #1c1c21;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #d4d4d8 !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-chip-btn.is-active,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-chip-btn.is-active,
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-range-pill.is-active,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-range-pill.is-active {
+    background: #f4f4f5 !important;
+    border-color: #f4f4f5 !important;
+    color: #09090b !important;
+    box-shadow: none;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-card.is-read:not(.is-current),
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) {
+    background: #0f0f12 !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+    color: #71717a !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) .idn-toc-num,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) .idn-toc-num {
+    background: #18181b !important;
+    color: #71717a !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-read-mark,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-read-mark {
+    background: #18181b !important;
+    color: #a1a1aa !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-card.is-current,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-card.is-current {
+    background: rgba(56, 189, 248, 0.12) !important;
+    border-color: rgba(56, 189, 248, 0.55) !important;
+    color: #ffffff !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-card.is-current .idn-toc-num,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-card.is-current .idn-toc-num,
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-live-pill,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-live-pill {
+    background: #38bdf8 !important;
+    color: #09090b !important;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-pulse,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-pulse {
+    background: #09090b;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-progress-track,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-progress-track {
+    background: #27272a;
+}
+
+body.idn-paper-amoled #idn-toc-sheet .idn-toc-progress-fill,
+body.text-ui-light.idn-paper-amoled #idn-toc-sheet .idn-toc-progress-fill {
+    background: #38bdf8;
+}
+
+/* C. Kertas Sepia (body.idn-paper-sepia) */
+body.idn-paper-sepia #idn-toc-sheet.idn-toc-sheet,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet.idn-toc-sheet {
+    background: #efe5d3 !important;
+    border-color: #d2c0a3 !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-top,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-top {
+    background: #f6efe2;
+    border-bottom-color: #dac9ad;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-controls,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-controls {
+    background: #efe5d3;
+    border-bottom-color: #dac9ad;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-eyebrow,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-eyebrow {
+    color: #7c4a2d;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-title,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-title {
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-progress-meta,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-progress-meta,
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-card__ext,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-card__ext {
+    color: #78624d;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-progress-track,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-progress-track {
+    background: #dfd0b8;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-progress-fill,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-progress-fill {
+    background: #5c4033;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-search-input,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-search-input,
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-chip-btn,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-chip-btn,
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-card,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-card {
+    background: #f6efe2 !important;
+    border-color: #dac9ad !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-info-btn,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-info-btn,
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-close-btn,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-close-btn,
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-range-pill,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-range-pill,
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-num,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-num {
+    background: #e6d8c0;
+    border-color: #d2c0a3;
+    color: #4a3728 !important;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-chip-btn.is-active,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-chip-btn.is-active,
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-range-pill.is-active,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-range-pill.is-active {
+    background: #4a3728 !important;
+    border-color: #4a3728 !important;
+    color: #f6efe2 !important;
+    box-shadow: none;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-card.is-read:not(.is-current),
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) {
+    background: #ebe0cd !important;
+    color: #8c755e !important;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) .idn-toc-num,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) .idn-toc-num,
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-read-mark,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-read-mark {
+    background: #dfd0b8 !important;
+    color: #78624d !important;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-card.is-current,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-card.is-current {
+    background: #fdf8ef !important;
+    border-color: #5c4033 !important;
+    color: #3b2f24 !important;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-card.is-current .idn-toc-num,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-card.is-current .idn-toc-num,
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-live-pill,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-live-pill {
+    background: #5c4033 !important;
+    color: #f6efe2 !important;
+}
+
+body.idn-paper-sepia #idn-toc-sheet .idn-toc-pulse,
+body.text-ui-light.idn-paper-sepia #idn-toc-sheet .idn-toc-pulse {
+    background: #f6efe2;
+}
+
+/* D. Kertas Putih Paksa saat Mode Gelap Situs Aktif */
+body.text-ui-light.idn-paper-white #idn-toc-sheet.idn-toc-sheet {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-top {
+    background: #ffffff;
+    border-bottom-color: #e2e8f0;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-controls {
+    background: #f8fafc;
+    border-bottom-color: #e2e8f0;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-eyebrow {
+    color: #2563eb;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-title {
+    color: #0f172a !important;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-search-input,
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-chip-btn,
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-card {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-info-btn,
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-close-btn,
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-num {
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    color: #334155 !important;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) {
+    background: #f8fafc !important;
+    border-color: #e8eef5 !important;
+    color: #64748b !important;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-card.is-read:not(.is-current) .idn-toc-num,
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-read-mark {
+    background: #e2e8f0 !important;
+    color: #64748b !important;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-range-pill {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-range-pill.is-active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-chip-btn.is-active {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-card.is-current {
+    background: #eff6ff !important;
+    border-color: #2563eb !important;
+    color: #1e3a8a !important;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-card.is-current .idn-toc-num,
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-live-pill {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-pulse {
+    background: #ffffff;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-progress-track {
+    background: #e2e8f0;
+}
+
+body.text-ui-light.idn-paper-white #idn-toc-sheet .idn-toc-progress-fill {
+    background: linear-gradient(90deg, #0f172a 0%, #2563eb 100%);
+}
