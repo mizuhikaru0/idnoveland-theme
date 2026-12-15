@@ -1,6 +1,6 @@
 <?php
 /**
- * Idnoveland: Tombol Simpan ke Rak Instan (0ms, Bersih Tanpa Centang Nyangkut, 100% Sinkron Database)
+ * Idnoveland: Tombol Simpan ke Rak Instan via WordPress REST API (100% Masuk Database & Lintas Device)
  * File: madara-child/inc/instant-bookmark-fix.php
  */
 
@@ -9,45 +9,55 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /* ==========================================================================
-   1. CEK STATUS BOOKMARK DARI SEMUA META MADARA (SINKRON DENGAN RAK BUKU)
+   1. HELPER BACA STATUS BOOKMARK LANGSUNG DARI DATABASE MYSQL (TANPA CACHE)
    ========================================================================== */
 function idnoveland_ibf_is_bookmarked( $user_id, $post_id ) {
+	global $wpdb;
 	$user_id = absint( $user_id );
 	$post_id = absint( $post_id );
 	if ( ! $user_id || ! $post_id ) {
 		return false;
 	}
 
-	// Cek seluruh user_meta yang mengandung 'bookmark' dan 'manga'
-	$all_user_meta = get_user_meta( $user_id );
-	if ( is_array( $all_user_meta ) ) {
-		foreach ( $all_user_meta as $mkey => $mvals ) {
-			$lower_key = strtolower( (string) $mkey );
-			if ( strpos( $lower_key, 'bookmark' ) === false || strpos( $lower_key, 'manga' ) === false ) {
-				continue;
+	// Baca langsung dari tabel wp_usermeta agar bebas dari object cache lama
+	$rows = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT meta_key, meta_value FROM {$wpdb->usermeta} WHERE user_id = %d AND meta_key LIKE %s",
+			$user_id,
+			'%bookmark%'
+		)
+	);
+
+	foreach ( (array) $rows as $row ) {
+		$lower_key = strtolower( (string) $row->meta_key );
+		if ( strpos( $lower_key, 'manga' ) === false ) {
+			continue;
+		}
+		$arr = maybe_unserialize( $row->meta_value );
+		if ( ! is_array( $arr ) ) {
+			continue;
+		}
+		foreach ( $arr as $k => $entry ) {
+			$pid = 0;
+			if ( is_array( $entry ) ) {
+				$pid = absint( $entry['id'] ?? ( $entry['post_id'] ?? ( $entry['manga_id'] ?? 0 ) ) );
+			} elseif ( is_numeric( $entry ) ) {
+				$pid = absint( $entry );
 			}
-			foreach ( (array) $mvals as $mv ) {
-				$arr = maybe_unserialize( $mv );
-				if ( ! is_array( $arr ) ) {
-					continue;
-				}
-				foreach ( $arr as $k => $entry ) {
-					$pid = 0;
-					if ( is_array( $entry ) ) {
-						$pid = absint( $entry['id'] ?? ( $entry['post_id'] ?? ( $entry['manga_id'] ?? 0 ) ) );
-					} elseif ( is_numeric( $entry ) ) {
-						$pid = absint( $entry );
-					}
-					if ( $pid === $post_id || ( is_numeric( $k ) && absint( $k ) === $post_id && $pid === 0 ) ) {
-						return true;
-					}
-				}
+			if ( $pid === $post_id || ( is_numeric( $k ) && absint( $k ) === $post_id && $pid === 0 ) ) {
+				return true;
 			}
 		}
 	}
 
-	// Cek post_meta _wp_user_bookmarked
-	$pm_users = maybe_unserialize( get_post_meta( $post_id, '_wp_user_bookmarked', true ) );
+	// Cek cadangan di tabel wp_postmeta (_wp_user_bookmarked)
+	$pm_raw = $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = '_wp_user_bookmarked' LIMIT 1",
+			$post_id
+		)
+	);
+	$pm_users = maybe_unserialize( $pm_raw );
 	if ( is_array( $pm_users ) ) {
 		foreach ( $pm_users as $u ) {
 			if ( (int) $u === (int) $user_id ) {
@@ -62,7 +72,177 @@ function idnoveland_ibf_is_bookmarked( $user_id, $post_id ) {
 }
 
 /* ==========================================================================
-   2. FILTER TEKS SERVER (BOOKMARK & KOMENTAR) SEJAK HTML PERTAMA DICETAK
+   2. DAFTARKAN ENDPOINT REST API KHUSUS (KEBAL CACHE & TERVERIFIKASI USER)
+   ========================================================================== */
+add_action( 'rest_api_init', 'idnoveland_ibf_register_rest_routes' );
+function idnoveland_ibf_register_rest_routes() {
+	register_rest_route(
+		'idnoveland/v1',
+		'/bookmark/status/(?P<post_id>\d+)',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'idnoveland_ibf_rest_get_status',
+			'permission_callback' => '__return_true',
+		)
+	);
+
+	register_rest_route(
+		'idnoveland/v1',
+		'/bookmark/toggle',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'idnoveland_ibf_rest_toggle',
+			'permission_callback' => function () {
+				return is_user_logged_in();
+			},
+		)
+	);
+}
+
+function idnoveland_ibf_rest_get_status( WP_REST_Request $request ) {
+	nocache_headers();
+	$post_id = absint( $request['post_id'] );
+	$user_id = get_current_user_id();
+
+	if ( ! $user_id ) {
+		return rest_ensure_response(
+			array(
+				'isLoggedIn' => false,
+				'bookmarked' => false,
+			)
+		);
+	}
+
+	return rest_ensure_response(
+		array(
+			'isLoggedIn' => true,
+			'userId'     => $user_id,
+			'bookmarked' => idnoveland_ibf_is_bookmarked( $user_id, $post_id ),
+		)
+	);
+}
+
+function idnoveland_ibf_rest_toggle( WP_REST_Request $request ) {
+	nocache_headers();
+	global $wpdb;
+
+	$user_id = get_current_user_id();
+	$post_id = absint( $request->get_param( 'post_id' ) );
+	$target  = sanitize_key( (string) $request->get_param( 'target' ) );
+
+	if ( ! $user_id ) {
+		return new WP_Error( 'not_logged_in', 'Sesi login habis. Silakan muat ulang halaman.', array( 'status' => 401 ) );
+	}
+	if ( ! $post_id || get_post_type( $post_id ) !== 'wp-manga' ) {
+		return new WP_Error( 'invalid_novel', 'ID novel tidak valid.', array( 'status' => 400 ) );
+	}
+
+	if ( $target !== 'add' && $target !== 'remove' ) {
+		$target = idnoveland_ibf_is_bookmarked( $user_id, $post_id ) ? 'remove' : 'add';
+	}
+
+	// A. Bersihkan novel ini dari SEMUA meta bookmark milik user di database
+	$meta_rows = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT meta_key, meta_value FROM {$wpdb->usermeta} WHERE user_id = %d AND meta_key LIKE %s",
+			$user_id,
+			'%bookmark%'
+		)
+	);
+
+	$primary_list  = array();
+	$has_primary   = false;
+
+	foreach ( (array) $meta_rows as $row ) {
+		$mkey      = (string) $row->meta_key;
+		$lower_key = strtolower( $mkey );
+		if ( strpos( $lower_key, 'manga' ) === false ) {
+			continue;
+		}
+
+		$arr = maybe_unserialize( $row->meta_value );
+		if ( ! is_array( $arr ) ) {
+			$arr = array();
+		}
+
+		$filtered = array();
+		foreach ( $arr as $k => $entry ) {
+			$eid = 0;
+			if ( is_array( $entry ) ) {
+				$eid = absint( $entry['id'] ?? ( $entry['post_id'] ?? ( $entry['manga_id'] ?? 0 ) ) );
+			} elseif ( is_numeric( $entry ) ) {
+				$eid = absint( $entry );
+			}
+			if ( $eid === $post_id || ( is_numeric( $k ) && absint( $k ) === $post_id && $eid === 0 ) ) {
+				continue;
+			}
+			$filtered[] = $entry;
+		}
+
+		if ( $mkey === '_wp_manga_bookmark' ) {
+			$has_primary  = true;
+			$primary_list = $filtered;
+		} else {
+			update_user_meta( $user_id, $mkey, array_values( $filtered ) );
+		}
+	}
+
+	if ( $target === 'add' ) {
+		$primary_list[] = array(
+			'id' => $post_id,
+			'c'  => 0,
+			'p'  => 1,
+			't'  => time(),
+		);
+	}
+
+	if ( $has_primary || $target === 'add' ) {
+		update_user_meta( $user_id, '_wp_manga_bookmark', array_values( $primary_list ) );
+	}
+
+	// B. Perbarui post_meta _wp_user_bookmarked di tabel wp_postmeta
+	$pm_raw   = $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = '_wp_user_bookmarked' LIMIT 1",
+			$post_id
+		)
+	);
+	$pm_users = maybe_unserialize( $pm_raw );
+	if ( ! is_array( $pm_users ) ) {
+		$pm_users = is_numeric( $pm_users ) ? array( (int) $pm_users ) : array();
+	}
+
+	$pm_clean = array();
+	foreach ( $pm_users as $u ) {
+		$uid = (int) $u;
+		if ( $uid > 0 && $uid !== (int) $user_id ) {
+			$pm_clean[] = $uid;
+		}
+	}
+	if ( $target === 'add' ) {
+		$pm_clean[] = (int) $user_id;
+	}
+	update_post_meta( $post_id, '_wp_user_bookmarked', array_values( array_unique( $pm_clean ) ) );
+
+	// Bersihkan cache object & post
+	clean_user_cache( $user_id );
+	clean_post_cache( $post_id );
+
+	// Verifikasi ulang langsung ke tabel MySQL setelah penulisan
+	$saved_in_db = idnoveland_ibf_is_bookmarked( $user_id, $post_id );
+
+	return rest_ensure_response(
+		array(
+			'success'    => true,
+			'bookmarked' => $saved_in_db,
+			'postId'     => $post_id,
+			'userId'     => $user_id,
+		)
+	);
+}
+
+/* ==========================================================================
+   3. FILTER TEKS SERVER (BOOKMARK & KOMENTAR) SEJAK HTML PERTAMA DICETAK
    ========================================================================== */
 add_filter( 'gettext', 'idnoveland_ibf_server_label_filter', 9999, 3 );
 function idnoveland_ibf_server_label_filter( $translated, $text, $domain ) {
@@ -93,146 +273,7 @@ function idnoveland_ibf_server_ngettext_filter( $translation, $single, $plural, 
 }
 
 /* ==========================================================================
-   3. ENDPOINT AJAX RINGAN: SIMPAN / HAPUS BERSIH DI SEMUA META MADARA
-   ========================================================================== */
-add_action( 'wp_ajax_idn_instant_toggle_bookmark', 'idnoveland_ibf_ajax_toggle' );
-function idnoveland_ibf_ajax_toggle() {
-	if ( ! is_user_logged_in() ) {
-		wp_send_json_error( array( 'message' => 'Silakan masuk terlebih dahulu.' ), 401 );
-	}
-
-	$user_id = get_current_user_id();
-	$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
-	$target  = isset( $_POST['target'] ) ? sanitize_key( $_POST['target'] ) : '';
-
-	if ( ! $post_id || get_post_type( $post_id ) !== 'wp-manga' ) {
-		wp_send_json_error( array( 'message' => 'Novel tidak valid.' ), 400 );
-	}
-
-	if ( $target !== 'add' && $target !== 'remove' ) {
-		$target = idnoveland_ibf_is_bookmarked( $user_id, $post_id ) ? 'remove' : 'add';
-	}
-
-	// A. Bersihkan novel ini dari SEMUA user_meta Madara yang mengandung 'bookmark' + 'manga'
-	$all_user_meta = get_user_meta( $user_id );
-	$found_primary = false;
-
-	if ( is_array( $all_user_meta ) ) {
-		foreach ( $all_user_meta as $mkey => $mvals ) {
-			$lower_key = strtolower( (string) $mkey );
-			if ( strpos( $lower_key, 'bookmark' ) === false || strpos( $lower_key, 'manga' ) === false ) {
-				continue;
-			}
-			if ( $mkey === '_wp_manga_bookmark' ) {
-				$found_primary = true;
-			}
-
-			$cur = get_user_meta( $user_id, $mkey, true );
-			$arr = maybe_unserialize( $cur );
-			if ( ! is_array( $arr ) ) {
-				$arr = array();
-			}
-
-			$filtered = array();
-			foreach ( $arr as $k => $entry ) {
-				$eid = 0;
-				if ( is_array( $entry ) ) {
-					$eid = absint( $entry['id'] ?? ( $entry['post_id'] ?? ( $entry['manga_id'] ?? 0 ) ) );
-				} elseif ( is_numeric( $entry ) ) {
-					$eid = absint( $entry );
-				}
-				if ( $eid === $post_id || ( is_numeric( $k ) && absint( $k ) === $post_id && $eid === 0 ) ) {
-					continue;
-				}
-				$filtered[] = $entry;
-			}
-
-			if ( $target === 'add' && $mkey === '_wp_manga_bookmark' ) {
-				$filtered[] = array(
-					'id' => $post_id,
-					'c'  => 0,
-					'p'  => 1,
-					't'  => time(),
-				);
-			}
-
-			update_user_meta( $user_id, $mkey, array_values( $filtered ) );
-		}
-	}
-
-	// Jika user belum pernah punya meta _wp_manga_bookmark sama sekali dan aksi = add
-	if ( $target === 'add' && ! $found_primary ) {
-		update_user_meta(
-			$user_id,
-			'_wp_manga_bookmark',
-			array(
-				array(
-					'id' => $post_id,
-					'c'  => 0,
-					'p'  => 1,
-					't'  => time(),
-				),
-			)
-		);
-	}
-
-	// B. Perbarui post_meta _wp_user_bookmarked
-	$pm_users = maybe_unserialize( get_post_meta( $post_id, '_wp_user_bookmarked', true ) );
-	if ( ! is_array( $pm_users ) ) {
-		$pm_users = is_numeric( $pm_users ) ? array( (int) $pm_users ) : array();
-	}
-
-	$pm_clean = array();
-	foreach ( $pm_users as $u ) {
-		$uid = (int) $u;
-		if ( $uid > 0 && $uid !== (int) $user_id ) {
-			$pm_clean[] = $uid;
-		}
-	}
-	if ( $target === 'add' ) {
-		$pm_clean[] = (int) $user_id;
-	}
-	update_post_meta( $post_id, '_wp_user_bookmarked', array_values( array_unique( $pm_clean ) ) );
-
-	// Bersihkan cache object & post agar pembacaan berikutnya langsung akurat
-	clean_user_cache( $user_id );
-	clean_post_cache( $post_id );
-
-	$verified_state = idnoveland_ibf_is_bookmarked( $user_id, $post_id );
-
-	wp_send_json_success(
-		array(
-			'bookmarked' => $verified_state,
-			'post_id'    => $post_id,
-		)
-	);
-}
-
-/* ==========================================================================
-   4. ENDPOINT CEK STATUS RINGAN (TAHAN LITESPEED CACHE & BFCACHE)
-   ========================================================================== */
-add_action( 'wp_ajax_idn_instant_bookmark_status', 'idnoveland_ibf_ajax_status' );
-add_action( 'wp_ajax_nopriv_idn_instant_bookmark_status', 'idnoveland_ibf_ajax_status' );
-function idnoveland_ibf_ajax_status() {
-	if ( ! is_user_logged_in() ) {
-		wp_send_json_success(
-			array(
-				'isLoggedIn' => false,
-				'bookmarked' => false,
-			)
-		);
-	}
-	$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
-	wp_send_json_success(
-		array(
-			'isLoggedIn' => true,
-			'bookmarked' => idnoveland_ibf_is_bookmarked( get_current_user_id(), $post_id ),
-		)
-	);
-}
-
-/* ==========================================================================
-   5. KONTROL VISUAL & INTERAKSI TOMBOL DI HALAMAN INFO NOVEL
+   4. KONTROL VISUAL & PENYIMPANAN KE DATABASE DI HALAMAN INFO NOVEL
    ========================================================================== */
 add_action( 'wp_footer', 'idnoveland_ibf_frontend_script', 999 );
 function idnoveland_ibf_frontend_script() {
@@ -244,10 +285,12 @@ function idnoveland_ibf_frontend_script() {
 	$is_logged_in = is_user_logged_in();
 	$is_bm        = $is_logged_in ? idnoveland_ibf_is_bookmarked( get_current_user_id(), $post_id ) : false;
 	$cfg          = array(
-		'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
-		'postId'     => absint( $post_id ),
-		'isLoggedIn' => $is_logged_in,
-		'bookmarked' => $is_bm,
+		'restStatusUrl' => esc_url_raw( rest_url( 'idnoveland/v1/bookmark/status/' . absint( $post_id ) ) ),
+		'restToggleUrl' => esc_url_raw( rest_url( 'idnoveland/v1/bookmark/toggle' ) ),
+		'restNonce'     => wp_create_nonce( 'wp_rest' ),
+		'postId'        => absint( $post_id ),
+		'isLoggedIn'    => $is_logged_in,
+		'bookmarked'    => $is_bm,
 	);
 	?>
 	<style id="idn-instant-bm-css">
@@ -262,7 +305,6 @@ function idnoveland_ibf_frontend_script() {
 			z-index: 2;
 			transition: background-color 0.15s ease, border-color 0.15s ease;
 		}
-		/* Sembunyikan ikon bawaan Madara di dalam tombol bookmark dan pakai ikon bersih kita sendiri */
 		.manga-action .add-bookmark i,
 		.manga-action .add-bookmark svg.idn-native-bm-icon {
 			display: none !important;
@@ -320,7 +362,6 @@ function idnoveland_ibf_frontend_script() {
 				box.classList.toggle('idn-bm-active', state);
 				box.setAttribute('data-idn-bm-state', state ? '1' : '0');
 
-				// Bangun ulang isi .action_detail secara bersih agar tidak ada sisa karakter '✓' yang nyangkut
 				var detail = box.querySelector('.action_detail');
 				if (detail) {
 					detail.innerHTML = (state ? ICON_CHECK : ICON_BOOKMARK) +
@@ -347,29 +388,24 @@ function idnoveland_ibf_frontend_script() {
 			}
 		}
 
-		function syncFromServer() {
+		function syncFromDatabase() {
 			if (isChapterView() || !cfg.postId) return;
-			var fd = new URLSearchParams();
-			fd.append('action', 'idn_instant_bookmark_status');
-			fd.append('post_id', String(cfg.postId));
-			fd.append('_t', String(Date.now()));
-
-			fetch(cfg.ajaxUrl, {
-				method: 'POST',
+			var sep = cfg.restStatusUrl.indexOf('?') === -1 ? '?' : '&';
+			fetch(cfg.restStatusUrl + sep + '_t=' + Date.now(), {
+				method: 'GET',
 				credentials: 'same-origin',
 				cache: 'no-store',
-				headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-				body: fd.toString()
+				headers: {
+					'X-WP-Nonce': cfg.restNonce
+				}
 			})
 			.then(function(r) { return r.json(); })
 			.then(function(res) {
-				if (res && res.success && res.data && reqSeq === 0) {
-					if (typeof res.data.isLoggedIn === 'boolean') {
-						cfg.isLoggedIn = res.data.isLoggedIn;
-					}
-					if (typeof res.data.bookmarked === 'boolean') {
-						renderBookmarkUI(res.data.bookmarked);
-					}
+				if (res && typeof res.isLoggedIn === 'boolean') {
+					cfg.isLoggedIn = res.isLoggedIn;
+				}
+				if (res && typeof res.bookmarked === 'boolean' && reqSeq === 0) {
+					renderBookmarkUI(res.bookmarked);
 				}
 			})
 			.catch(function() {});
@@ -390,35 +426,40 @@ function idnoveland_ibf_frontend_script() {
 			var nextState = !prevState;
 			var currentSeq = ++reqSeq;
 
-			// 1. Ubah tampilan INSTAN 0ms
+			// 1. Ubah tampilan instan 0ms
 			renderBookmarkUI(nextState);
 
-			// 2. Simpan/Hapus ke database di latar belakang
-			var fd = new URLSearchParams();
-			fd.append('action', 'idn_instant_toggle_bookmark');
-			fd.append('post_id', String(cfg.postId));
-			fd.append('target', nextState ? 'add' : 'remove');
-
-			fetch(cfg.ajaxUrl, {
+			// 2. Tulis ke database MySQL via WordPress REST API (anti-cache)
+			fetch(cfg.restToggleUrl, {
 				method: 'POST',
 				credentials: 'same-origin',
 				keepalive: true,
 				cache: 'no-store',
-				headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-				body: fd.toString()
+				headers: {
+					'Content-Type': 'application/json',
+					'X-WP-Nonce': cfg.restNonce
+				},
+				body: JSON.stringify({
+					post_id: cfg.postId,
+					target: nextState ? 'add' : 'remove'
+				})
 			})
-			.then(function(r) { return r.json(); })
+			.then(function(r) {
+				if (!r.ok) throw new Error('HTTP ' + r.status);
+				return r.json();
+			})
 			.then(function(res) {
 				if (currentSeq !== reqSeq) return;
-				if (!res || !res.success) {
+				if (res && typeof res.bookmarked === 'boolean') {
+					renderBookmarkUI(res.bookmarked);
+				} else {
 					renderBookmarkUI(prevState);
-				} else if (res.data && typeof res.data.bookmarked === 'boolean') {
-					renderBookmarkUI(res.data.bookmarked);
 				}
 			})
 			.catch(function() {
 				if (currentSeq === reqSeq) {
 					renderBookmarkUI(prevState);
+					alert('Gagal menyimpan ke database (sesi login kedaluwarsa). Silakan muat ulang halaman.');
 				}
 			});
 		}
@@ -454,7 +495,7 @@ function idnoveland_ibf_frontend_script() {
 			disarmMadaraNativeBookmark();
 			renderBookmarkUI(state);
 			watchBookmarkDom();
-			syncFromServer();
+			syncFromDatabase();
 		}
 
 		if (document.readyState === 'loading') {
@@ -468,7 +509,7 @@ function idnoveland_ibf_frontend_script() {
 			disarmMadaraNativeBookmark();
 			renderBookmarkUI(state);
 			watchBookmarkDom();
-			syncFromServer();
+			syncFromDatabase();
 		});
 	})();
 	</script>
